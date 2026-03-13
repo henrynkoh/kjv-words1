@@ -1,0 +1,136 @@
+# KJV Words of Truth — Ad Copy
+
+Use the blocks below as-is or shorten to fit platform limits. Replace `[Your URL]` with your app or landing page link.
+
+---
+
+## Facebook
+
+**Headline (optional):**  
+말씀을 바르게 나누는 도구 — KJV Words of Truth
+
+**Primary text (Korean):**  
+KJV와 흠정역 구절을 주제별로 정리하고, 대상·상황·성경 지식 수준에 맞는 AI 프롬프트를 자동으로 만들어 줍니다. 전도, 설교, 성경공부, 상담에 바로 활용하세요.  
+👉 [Your URL]
+
+**Primary text (English):**  
+Organize KJV + Korean KJV verses by topic and get ready-made AI prompts for your audience, situation, and Bible knowledge level. Use it for evangelism, preaching, Bible study, and counseling.  
+👉 [Your URL]
+
+**CTA button:** Learn More / 사용하기
+
+---
+
+## Instagram
+
+**Caption (Korean):**  
+📖 KJV + 흠정역 말씀을 주제별로 모아두고, 전도·설교·공부할 때 “누구에게, 어떤 상황에서”에 맞는 프롬프트를 한 번에 생성. AI에 붙여넣기만 하면 됩니다.  
+🔗 링크 프로필에서 확인  
+#KJV #흠정역 #성경공부 #전도 #말씀 #바르게나누어
+
+**Caption (English):**  
+📖 KJV + Korean KJV verses by topic. One tap to get an AI prompt tailored to your audience and situation—for evangelism, preaching, or Bible study. Copy, paste, done.  
+🔗 Link in bio  
+#KJV #BibleStudy #RightlyDividing #FaithTool
+
+---
+
+## Threads
+
+**Post (Korean):**  
+KJV Words of Truth — 주제별 KJV·흠정역 구절 + 대상·상황에 맞는 AI 프롬프트 자동 생성. 전도, 설교, 성경공부할 때 “이 말씀을 이 사람에게 이렇게 풀어 달라”고 AI에게 넘기기만 하면 됨. API 키 없이 브라우저에서만 쓰는 도구.
+
+**Post (English):**  
+KJV Words of Truth: topic-based KJV + Korean verses, plus auto-generated AI prompts for your audience and situation. For evangelism, preaching, Bible study—copy the prompt, paste into ChatGPT/Claude, done. No API key, runs in the browser.
+
+---
+
+## Blogger
+
+**Title:** KJV Words of Truth — 말씀을 바르게 나누는 KJV·흠정역 + AI 프롬프트 도구
+
+**Body (short):**  
+KJV(킹제임스 성경)와 흠정역 구절을 15개 주제로 정리하고, 대상(불신자/새신자/성도)·상황(전도·의심·고난·제자훈련)·성경 지식 수준에 맞는 AI용 프롬프트를 자동 생성하는 웹 도구입니다. 복사해서 ChatGPT·Claude에 붙여넣으면, 말씀을 그 대상과 상황에 맞게 풀어 주도록 요청할 수 있습니다. 전도, 설교, 성경공부, 블로그·뉴스레터 초안 작성에 활용할 수 있습니다.  
+👉 [Your URL]
+
+---
+
+## Naver Blog (네이버 블로그)
+
+**제목:** KJV Words of Truth — 말씀을 바르게 나누는 KJV·흠정역 + AI 프롬프트 도구
+
+**본문 (요약):**  
+KJV와 흠정역 구절을 주제별로 모아 두고, 전도·설교·성경공부할 때 “누구에게, 어떤 상황에서” 말할지 선택하면 AI에게 넘길 프롬프트가 자동으로 만들어집니다. 불신자, 새신자, 성도 구분과 전도/의심/고난/제자훈련 상황, 성경 지식 수준까지 반영되므로, 한 번 만든 말씀으로 여러 버전의 설명·적용·기도문을 AI와 함께 작성할 수 있습니다. API 키 없이 브라우저에서만 사용하는 도구입니다.  
+👉 [Your URL]  
+#KJV #흠정역 #성경공부 #전도 #설교 #AI #말씀
+
+---
+
+## Tistory (티스토리)
+
+**제목:** KJV Words of Truth — 대상·상황에 맞게 말씀 나누는 AI 프롬프트 도구
+
+**본문 (요약):**  
+딤후 2:15처럼 말씀을 바르게 나누어 전하려면, 대상과 상황에 맞는 표현이 필요합니다. 이 도구는 KJV·흠정역 구절을 15개 주제로 정리하고, 불신자/새신자/성도, 전도·의심·고난·제자훈련·일반, 성경 지식 수준을 선택하면 그에 맞는 AI 프롬프트 문단을 만들어 줍니다. 복사해서 ChatGPT·Claude에 붙여넣어 “이 말씀을 이렇게 풀어 달라”고 요청하면 됩니다. 설교·성경공부·전도·블로그 초안에 활용할 수 있습니다.  
+👉 [Your URL]
+
+---
+
+## WordPress
+
+**Title:** KJV Words of Truth — Rightly Dividing the Word with KJV, Korean KJV, and AI Prompts
+
+**Body (short):**  
+A simple web tool that organizes KJV and Korean KJV (흠정역) verses by topic and generates AI-ready prompts based on your audience (unbeliever, new believer, mature believer), situation (evangelism, doubt, suffering, discipleship, general), and Bible knowledge level. Copy the prompt into ChatGPT or Claude to get explanations, applications, or prayer drafts tailored to your context. No API key required; use it in the browser for preaching, Bible study, evangelism, and content drafting.  
+👉 [Your URL]
+
+---
+
+## Newsletter
+
+**Subject line 1 (Korean):** 말씀을 바르게 나누는 도구 — KJV Words of Truth 소개  
+**Subject line 2 (English):** Rightly dividing the word: KJV + AI prompts for your audience
+
+**Body (Korean):**  
+안녕하세요, [이름]님.  
+KJV Words of Truth는 KJV와 흠정역 구절을 주제별로 정리하고, **대상·상황·성경 지식 수준**에 맞는 AI 프롬프트를 자동으로 만들어 주는 도구입니다.  
+이번 호에서 다루는 내용:  
+• 15개 주제 (생명과 선택, 좁은 문, 영생과 믿음, 교회는 건물이 아님 등)  
+• 대상·상황 선택만으로 프롬프트 생성 — 전도·설교·공부에 바로 활용  
+• ChatGPT·Claude에 복사해 붙여넣기만 하면 되는 워크플로우  
+[CTA 버튼: 도구 사용하기 / 자세히 보기]
+
+**Body (English):**  
+Hi [First name],  
+KJV Words of Truth helps you organize KJV and Korean KJV verses by topic and get AI prompts tailored to your audience, situation, and Bible knowledge level.  
+In this issue:  
+• 15 topics (life and choice, narrow gate, eternal life, church not a building, etc.)  
+• One-click prompt generation for evangelism, preaching, and study  
+• Copy-paste into ChatGPT or Claude — no API key needed  
+[CTA button: Try the tool / Learn more]
+
+---
+
+## Email
+
+**Subject (Korean):** KJV Words of Truth — 대상·상황에 맞는 말씀 프롬프트를 한 번에
+
+**Body (Korean):**  
+[이름]님, 안녕하세요.  
+KJV Words of Truth는 KJV와 흠정역 구절을 주제별로 모아 두고, **누구에게(불신자/새신자/성도), 어떤 상황에서(전도·의심·고난·제자훈련 등)** 말할지 선택하면, 그에 맞는 AI용 프롬프트 문단을 만들어 주는 도구입니다.  
+생성된 프롬프트를 ChatGPT·Claude에 붙여넣어 “이 말씀을 이 대상·상황에 맞게 풀어 달라”고 요청하면 됩니다. API 키 없이 브라우저에서만 사용합니다.  
+👉 [Your URL]  
+감사합니다.  
+[Your name]
+
+---
+
+**Subject (English):** KJV Words of Truth — AI prompts for the right audience and situation
+
+**Body (English):**  
+Hi [Name],  
+KJV Words of Truth organizes KJV and Korean KJV verses by topic and generates AI prompts based on who you’re speaking to (unbeliever, new believer, mature believer) and the situation (evangelism, doubt, suffering, discipleship, or general).  
+Copy the prompt into ChatGPT or Claude and ask it to explain or apply the passage for that context. No API key; everything runs in the browser.  
+👉 [Your URL]  
+Best,  
+[Your name]

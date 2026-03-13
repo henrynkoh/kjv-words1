@@ -1,7 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { topics } from "@/data/topics";
+import {
+  BookOpen,
+  Github,
+  Sparkles,
+  Layers,
+  Users,
+  Copy,
+  ChevronRight,
+} from "lucide-react";
 
 type AudienceLevel = "nonBeliever" | "newBeliever" | "matureBeliever";
 type Situation =
@@ -12,6 +21,15 @@ type Situation =
   | "general";
 type KnowledgeLevel = "low" | "medium" | "high";
 
+const SECTIONS = [
+  { id: "overview", label: "개요", labelEn: "Overview", icon: BookOpen },
+  { id: "features", label: "기능", labelEn: "Features", icon: Sparkles },
+  { id: "functions", label: "주요 기능", labelEn: "Functions", icon: Layers },
+  { id: "tool", label: "실시간 도구", labelEn: "Live Tool", icon: Copy },
+  { id: "topics", label: "토픽 미리보기", labelEn: "Topics", icon: Layers },
+  { id: "how-to-use", label: "사용법", labelEn: "How To Use", icon: ChevronRight },
+] as const;
+
 export default function Home() {
   const [selectedTopicId, setSelectedTopicId] = useState<string>(
     topics[0]?.id ?? "",
@@ -20,6 +38,7 @@ export default function Home() {
     useState<AudienceLevel>("nonBeliever");
   const [situation, setSituation] = useState<Situation>("general");
   const [knowledgeLevel, setKnowledgeLevel] = useState<KnowledgeLevel>("medium");
+  const [activeSection, setActiveSection] = useState<string>("overview");
 
   const currentTopic = useMemo(
     () => topics.find((t) => t.id === selectedTopicId) ?? topics[0],
@@ -67,211 +86,262 @@ export default function Home() {
     ].join("\n");
   }, [currentTopic, audienceLevel, situation, knowledgeLevel]);
 
+  // Scroll spy: set active section based on scroll position
+  useEffect(() => {
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      Boolean,
+    ) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting)
+            setActiveSection((prev) =>
+              entry.target.id ? entry.target.id : prev,
+            );
+        });
+      },
+      { rootMargin: "-15% 0px -75% 0px", threshold: 0 },
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <div className="relative">
-      <div className="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
-        {/* Left navigation sidebar */}
-        <aside className="hidden md:block">
-          <nav className="sticky top-4 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-zinc-200 bg-gradient-to-b from-zinc-900 via-zinc-800 to-zinc-700 p-3 text-xs text-zinc-100 shadow-lg">
-            <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-              Sections
+    <div className="relative min-h-screen">
+      {/* Mobile: horizontal nav for section jump */}
+      <nav className="sticky top-0 z-40 flex gap-2 overflow-x-auto border-b border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur-sm lg:hidden">
+        {SECTIONS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => scrollTo(id)}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              activeSection === id
+                ? "bg-violet-600 text-white"
+                : "bg-zinc-100 text-zinc-600 hover:bg-violet-100 hover:text-violet-700"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        {/* Left sidebar: scrollable nav (desktop) */}
+        <aside className="hidden lg:block">
+          <nav
+            className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-violet-200/60 bg-white/90 p-3 shadow-lg shadow-violet-500/5 backdrop-blur-sm"
+            aria-label="Page sections"
+          >
+            <div className="mb-3 px-2 text-[10px] font-bold uppercase tracking-widest text-violet-500">
+              Navigate
             </div>
-            <ul className="space-y-1.5">
-              <li>
-                <a
-                  href="#overview"
-                  className="block rounded-lg px-2 py-1.5 hover:bg-zinc-100/10"
-                >
-                  개요 · Overview
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#features"
-                  className="block rounded-lg px-2 py-1.5 hover:bg-zinc-100/10"
-                >
-                  기능 · Features
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#tool"
-                  className="block rounded-lg px-2 py-1.5 hover:bg-zinc-100/10"
-                >
-                  실시간 도구 · Live Tool
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#topics"
-                  className="block rounded-lg px-2 py-1.5 hover:bg-zinc-100/10"
-                >
-                  토픽 미리보기 · Topics
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#how-to-use"
-                  className="block rounded-lg px-2 py-1.5 hover:bg-zinc-100/10"
-                >
-                  사용법 · How To Use
-                </a>
-              </li>
+            <ul className="space-y-0.5">
+              {SECTIONS.map(({ id, label, labelEn, icon: Icon }) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(id)}
+                    className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-all ${
+                      activeSection === id
+                        ? "bg-violet-600 text-white shadow-md shadow-violet-600/30"
+                        : "text-zinc-600 hover:bg-violet-50 hover:text-violet-700"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span>
+                      {label}
+                      <span className="ml-1 text-[10px] opacity-80">
+                        · {labelEn}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
             </ul>
           </nav>
         </aside>
 
-        {/* Main scrollable content */}
-        <div className="space-y-10">
+        {/* Main content: all sections in one scrollable column */}
+        <div className="space-y-16 pb-24">
           {/* Hero / Overview */}
           <section
             id="overview"
-            className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-gradient-to-br from-sky-50 via-indigo-50 to-amber-50 p-6 shadow-sm"
+            className="scroll-mt-24 rounded-3xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-8 shadow-xl shadow-emerald-500/10 md:p-10"
           >
-            <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-xl space-y-3">
-                <p className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-700 shadow-sm">
+            <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl space-y-4">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 shadow-sm">
+                  <Sparkles className="h-3.5 w-3.5" />
                   KJV · 흠정역 · AI Prompt
                 </p>
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 md:text-3xl">
-                  말씀을 바르게 나누는
-                  <span className="ml-1 bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent">
+                <h1 className="text-3xl font-bold tracking-tight text-zinc-900 md:text-4xl">
+                  말씀을 바르게 나누는{" "}
+                  <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
                     KJV Words of Truth
                   </span>
                 </h1>
-                <p className="text-sm text-zinc-700 md:text-[15px]">
+                <p className="text-base text-zinc-700 md:text-lg">
                   KJV와 흠정역 구절을 주제별로 정리하고, 대상·상황·성경 지식
-                  수준에 맞게 AI에게 던질 수 있는 프롬프트를 자동으로
-                  만들어 줍니다.
+                  수준에 맞게 AI에게 던질 수 있는 프롬프트를 자동으로 만들어
+                  줍니다.
                 </p>
-                <p className="text-xs text-zinc-500">
-                  이 페이지에서 모든 콘텐츠를 한눈에 보고, 아래로 스크롤하며
-                  기능과 사용법, 실제 도구까지 바로 경험해 보세요.
+                <p className="text-sm text-zinc-500">
+                  왼쪽 메뉴로 섹션을 이동하고, 아래에서 기능과 실시간 도구를
+                  한눈에 경험해 보세요.
                 </p>
               </div>
-              <div className="mt-4 flex w-full flex-col gap-2 rounded-2xl bg-white/90 p-3 text-xs text-zinc-700 shadow-md md:mt-0 md:max-w-xs">
-                <div className="font-semibold text-zinc-900">
-                  빠른 시작 · Quick Start
+              <div className="flex w-full flex-col gap-3 rounded-2xl bg-white/95 p-4 shadow-lg md:max-w-sm">
+                <div className="flex items-center gap-2 font-semibold text-zinc-900">
+                  <ChevronRight className="h-5 w-5 text-emerald-600" />
+                  빠른 시작
                 </div>
-                <ol className="list-decimal pl-4">
-                  <li>왼쪽(또는 아래)의 섹션을 눌러 살펴보고</li>
-                  <li>아래로 내려가 “실시간 도구” 섹션에서</li>
-                  <li>주제와 대상/상황/지식 수준을 선택한 뒤</li>
-                  <li>프롬프트를 복사해 AI 도구에 붙여넣으세요.</li>
+                <ol className="list-decimal space-y-1.5 pl-4 text-sm text-zinc-700">
+                  <li>왼쪽 메뉴에서 섹션을 눌러 이동</li>
+                  <li>「실시간 도구」에서 주제·대상·상황 선택</li>
+                  <li>생성된 프롬프트 복사 → AI에 붙여넣기</li>
                 </ol>
               </div>
             </div>
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-sky-300/40 blur-3xl" />
-            <div className="pointer-events-none absolute bottom-0 right-10 h-28 w-28 rounded-full bg-amber-300/40 blur-3xl" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-300/30 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-0 right-20 h-40 w-40 rounded-full bg-cyan-300/30 blur-3xl" />
           </section>
 
           {/* Features */}
           <section
             id="features"
-            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
+            className="scroll-mt-24 rounded-3xl border border-amber-200/60 bg-gradient-to-br from-amber-50/80 to-orange-50/80 p-8 shadow-xl shadow-amber-500/10 md:p-10"
           >
-            <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900">
               기능 · Features
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
-              이 프로젝트가 제공하는 핵심 기능들을 한눈에 정리했습니다.
+            <p className="mt-2 text-sm text-zinc-600">
+              주제별 말씀 정리와 대상·상황에 맞는 AI 프롬프트 생성.
             </p>
-            <div className="mt-4 grid gap-3 text-xs md:grid-cols-3">
-              <div className="rounded-2xl bg-gradient-to-br from-sky-50 to-sky-100 p-3">
-                <div className="text-[11px] font-semibold text-sky-800">
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-amber-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+                <div className="mb-2 inline-flex rounded-lg bg-amber-100 p-2">
+                  <BookOpen className="h-5 w-5 text-amber-700" />
+                </div>
+                <div className="font-semibold text-amber-900">
                   Topic-based Study
                 </div>
-                <p className="mt-1 text-sky-900/80">
-                  “생명과 선택”, “좁은 문”, “거짓 사역자 분별”, “박해와 성도의
-                  생활” 등 핵심 토픽으로 말씀을 정리합니다.
+                <p className="mt-2 text-sm text-amber-900/80">
+                  생명과 선택, 좁은 문, 영생과 믿음, 교회는 건물이 아님 등 15개
+                  주제로 말씀을 정리합니다.
                 </p>
               </div>
-              <div className="rounded-2xl bg-gradient-to-br from-indigo-50 to-indigo-100 p-3">
-                <div className="text-[11px] font-semibold text-indigo-800">
+              <div className="rounded-2xl border border-violet-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+                <div className="mb-2 inline-flex rounded-lg bg-violet-100 p-2">
+                  <Layers className="h-5 w-5 text-violet-700" />
+                </div>
+                <div className="font-semibold text-violet-900">
                   KJV + 흠정역
                 </div>
-                <p className="mt-1 text-indigo-900/80">
-                  각 구절을 KJV와 흠정역으로 함께 보여 주어, 원문과 번역을 한
-                  번에 비교할 수 있습니다.
+                <p className="mt-2 text-sm text-violet-900/80">
+                  각 구절을 KJV와 흠정역으로 함께 표시해 원문과 번역을 한 번에
+                  비교할 수 있습니다.
                 </p>
               </div>
-              <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100 p-3">
-                <div className="text-[11px] font-semibold text-amber-800">
+              <div className="rounded-2xl border border-cyan-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+                <div className="mb-2 inline-flex rounded-lg bg-cyan-100 p-2">
+                  <Users className="h-5 w-5 text-cyan-700" />
+                </div>
+                <div className="font-semibold text-cyan-900">
                   Audience-aware Prompts
                 </div>
-                <p className="mt-1 text-amber-900/80">
-                  불신자, 새신자, 성도, 사역자 등 대상과 상황, 성경 지식
-                  수준에 따라 AI 프롬프트가 자동으로 달라집니다.
+                <p className="mt-2 text-sm text-cyan-900/80">
+                  불신자·새신자·성도, 전도·의심·고난·제자훈련 등에 따라 AI
+                  프롬프트가 자동으로 달라집니다.
                 </p>
               </div>
             </div>
           </section>
 
+          {/* Functions (visual summary) */}
+          <section
+            id="functions"
+            className="scroll-mt-24 rounded-3xl border border-rose-200/60 bg-gradient-to-br from-rose-50/80 to-pink-50/80 p-8 shadow-xl shadow-rose-500/10 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+              주요 기능 · Functions
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              주제 선택 → 대상/상황 설정 → 프롬프트 복사 → AI에 붙여넣기.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {[
+                "15개 주제",
+                "KJV + 흠정역",
+                "대상 선택 (불신자/새신자/성도)",
+                "상황 선택 (전도·의심·고난·제자훈련·일반)",
+                "성경 지식 수준",
+                "AI 프롬프트 자동 생성",
+                "복사 후 ChatGPT·Claude 활용",
+                "API 키 불필요",
+              ].map((item, i) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm ring-1 ring-rose-200/60"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </section>
+
           {/* Live Tool */}
-          <section id="tool" className="space-y-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
-                  실시간 도구 · Live Tool
-                </h2>
-                <p className="mt-1 text-xs text-zinc-500">
-                  바로 아래에서 토픽을 선택하고, 대상/상황에 맞는 프롬프트를
-                  생성해 보세요.
-                </p>
-              </div>
+          <section id="tool" className="scroll-mt-24 space-y-6">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+                실시간 도구 · Live Tool
+              </h2>
+              <p className="mt-2 text-sm text-zinc-600">
+                주제를 선택하고 대상/상황을 설정하면 AI용 프롬프트가 생성됩니다.
+              </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
-              <section className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-                <div>
-                  <h3 className="text-base font-semibold tracking-tight text-zinc-900">
-                    주제 선택
-                  </h3>
-                  <p className="mt-1 text-xs text-zinc-500">
-                    한국어 설명과 KJV/흠정역 본문이 함께 제공되는 주제들을
-                    선택해 보세요.
-                  </p>
-                </div>
-
-                <div className="flex-1 space-y-3 overflow-y-auto pr-1 text-sm">
+            <div className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
+              <div className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
+                <h3 className="text-base font-semibold text-zinc-900">
+                  주제 선택
+                </h3>
+                <div className="flex-1 space-y-2 overflow-y-auto pr-1 max-h-[420px]">
                   {topics.map((topic) => (
                     <button
                       key={topic.id}
                       type="button"
                       onClick={() => setSelectedTopicId(topic.id)}
-                      className={`w-full rounded-xl border px-3 py-2 text-left transition ${
+                      className={`w-full rounded-xl border px-3 py-2.5 text-left transition-all ${
                         topic.id === currentTopic?.id
-                          ? "border-zinc-900 bg-zinc-900 text-zinc-50 shadow-sm"
-                          : "border-zinc-200 bg-white text-zinc-900 hover:border-sky-400 hover:bg-sky-50"
+                          ? "border-violet-500 bg-violet-600 text-white shadow-md"
+                          : "border-zinc-200 bg-zinc-50 text-zinc-800 hover:border-violet-300 hover:bg-violet-50"
                       }`}
                     >
-                      <div className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">
+                      <div className="text-[11px] font-medium uppercase tracking-wide opacity-90">
                         {topic.category}
                       </div>
                       <div className="text-sm font-semibold">{topic.title}</div>
-                      <div
-                        className={`mt-1 line-clamp-2 text-xs ${
-                          topic.id === currentTopic?.id
-                            ? "text-zinc-100/90"
-                            : "text-zinc-500"
-                        }`}
-                      >
+                      <div className="mt-1 line-clamp-2 text-xs opacity-85">
                         {topic.promptKo}
                       </div>
                     </button>
                   ))}
                 </div>
-              </section>
+              </div>
 
-              <section className="flex flex-col gap-4">
-                <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-                  <h3 className="text-sm font-semibold tracking-tight text-zinc-900">
+              <div className="flex flex-col gap-4">
+                <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
+                  <h3 className="text-sm font-semibold text-zinc-900">
                     대상 / 상황 설정
                   </h3>
-
-                  <div className="mt-3 grid gap-3 text-xs md:grid-cols-3">
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-medium text-zinc-500">
+                      <label className="block text-xs font-medium text-zinc-500">
                         대상
                       </label>
                       <select
@@ -279,22 +349,15 @@ export default function Home() {
                         onChange={(e) =>
                           setAudienceLevel(e.target.value as AudienceLevel)
                         }
-                        className="w-full rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                       >
-                        <option value="nonBeliever">
-                          불신자 / 복음을 모르는 사람
-                        </option>
-                        <option value="newBeliever">
-                          새신자 / 막 믿기 시작한 사람
-                        </option>
-                        <option value="matureBeliever">
-                          성숙한 성도 / 사역자
-                        </option>
+                        <option value="nonBeliever">불신자</option>
+                        <option value="newBeliever">새신자</option>
+                        <option value="matureBeliever">성숙한 성도</option>
                       </select>
                     </div>
-
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-medium text-zinc-500">
+                      <label className="block text-xs font-medium text-zinc-500">
                         상황
                       </label>
                       <select
@@ -302,66 +365,59 @@ export default function Home() {
                         onChange={(e) =>
                           setSituation(e.target.value as Situation)
                         }
-                        className="w-full rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                       >
-                        <option value="general">일반적인 권면</option>
-                        <option value="evangelism">전도 / 복음 제시</option>
-                        <option value="doubt">의심 / 혼란</option>
-                        <option value="suffering">고난 / 아픔</option>
-                        <option value="discipleship">제자훈련 / 양육</option>
+                        <option value="general">일반</option>
+                        <option value="evangelism">전도</option>
+                        <option value="doubt">의심</option>
+                        <option value="suffering">고난</option>
+                        <option value="discipleship">제자훈련</option>
                       </select>
                     </div>
-
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-medium text-zinc-500">
-                        성경 지식 수준
+                      <label className="block text-xs font-medium text-zinc-500">
+                        성경 지식
                       </label>
                       <select
                         value={knowledgeLevel}
                         onChange={(e) =>
                           setKnowledgeLevel(e.target.value as KnowledgeLevel)
                         }
-                        className="w-full rounded-lg border border-zinc-200 bg-white px-2 py-1.5 text-xs focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                        className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                       >
-                        <option value="low">성경을 거의 모름</option>
-                        <option value="medium">기본 내용은 알고 있음</option>
-                        <option value="high">교리와 시대 구분까지 잘 앎</option>
+                        <option value="low">거의 모름</option>
+                        <option value="medium">어느 정도</option>
+                        <option value="high">깊이 앎</option>
                       </select>
                     </div>
                   </div>
-
-                  <p className="mt-3 text-xs text-zinc-500">
-                    이 설정은 아래 AI 프롬프트 제안문 생성에 반영됩니다. 필요하면
-                    복사하여 사용 중인 AI 도구에 붙여넣어 활용할 수 있습니다.
-                  </p>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-                    <h3 className="text-sm font-semibold tracking-tight text-zinc-900">
+                <div className="grid gap-4 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
+                    <h3 className="text-sm font-semibold text-zinc-900">
                       선택된 주제의 말씀 (KJV &amp; 흠정역)
                     </h3>
                     <p className="mt-1 text-xs text-zinc-500">
                       {currentTopic?.promptKo}
                     </p>
-
-                    <div className="mt-3 space-y-3 text-xs">
+                    <div className="mt-3 space-y-3 max-h-[320px] overflow-y-auto pr-1">
                       {currentTopic?.verses.map((verse) => (
                         <div
                           key={verse.id}
-                          className="rounded-xl border border-zinc-100 bg-zinc-50 px-3 py-2"
+                          className="rounded-xl border border-zinc-100 bg-zinc-50/80 px-3 py-2 text-xs"
                         >
-                          <div className="text-[11px] font-semibold text-zinc-700">
+                          <div className="font-semibold text-zinc-700">
                             {verse.reference}
                           </div>
-                          <div className="mt-1 whitespace-pre-wrap text-[11px] text-zinc-900">
-                            <span className="font-semibold text-zinc-600">
+                          <div className="mt-1 text-zinc-900">
+                            <span className="font-medium text-zinc-600">
                               KJV:
                             </span>{" "}
                             {verse.kjv}
                           </div>
-                          <div className="mt-1 whitespace-pre-wrap text-[11px] text-zinc-900">
-                            <span className="font-semibold text-zinc-600">
+                          <div className="mt-1 text-zinc-900">
+                            <span className="font-medium text-zinc-600">
                               흠정역:
                             </span>{" "}
                             {verse.korean}
@@ -371,63 +427,63 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-                    <h3 className="text-sm font-semibold tracking-tight text-zinc-900">
-                      AI 대화를 위한 프롬프트 제안
+                  <div className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
+                    <h3 className="text-sm font-semibold text-zinc-900">
+                      AI 프롬프트 제안
                     </h3>
                     <p className="mt-1 text-xs text-zinc-500">
-                      아래 내용을 복사하여 원하는 AI 도구(예: ChatGPT, Claude 등)에
-                      붙여넣고, 대상과 상황에 맞게 말씀을 풀어달라고 요청할 수
-                      있습니다.
+                      복사 후 ChatGPT·Claude 등에 붙여넣으세요.
                     </p>
-
                     <textarea
-                      className="mt-3 flex-1 min-h-[220px] resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-[11px] leading-relaxed text-zinc-900 focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                      className="mt-3 min-h-[240px] flex-1 resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-900 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                       value={generatedPrompt}
                       readOnly
                     />
-
                     <p className="mt-2 text-[11px] text-zinc-500">
-                      * 이 도구 자체는 외부 API를 호출하지 않고, 프롬프트 작성과
-                      말씀 정리에 집중합니다.
+                      * 이 도구는 API를 호출하지 않습니다.
                     </p>
                   </div>
                 </div>
-              </section>
+              </div>
             </div>
           </section>
 
           {/* Topics preview */}
           <section
             id="topics"
-            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
+            className="scroll-mt-24 rounded-3xl border border-indigo-200/60 bg-gradient-to-br from-indigo-50/80 to-violet-50/80 p-8 shadow-xl shadow-indigo-500/10 md:p-10"
           >
-            <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900">
               토픽 미리보기 · Topics
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
-              현재 포함된 주제들을 간단히 훑어보고, 어떤 방향으로 확장할지
-              아이디어를 얻을 수 있습니다.
+            <p className="mt-2 text-sm text-zinc-600">
+              포함된 15개 주제. 카드 클릭 시 위 실시간 도구에서 해당 주제가
+              선택됩니다.
             </p>
-            <div className="mt-4 grid gap-3 text-xs md:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {topics.map((topic) => (
-                <div
+                <button
                   key={topic.id}
-                  className="rounded-2xl border border-zinc-100 bg-zinc-50/80 p-3"
+                  type="button"
+                  onClick={() => {
+                    setSelectedTopicId(topic.id);
+                    scrollTo("tool");
+                  }}
+                  className="rounded-2xl border border-indigo-200/80 bg-white p-4 text-left shadow-md transition hover:border-indigo-400 hover:shadow-lg"
                 >
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-indigo-600">
                     {topic.category}
                   </div>
-                  <div className="mt-1 text-sm font-semibold text-zinc-900">
+                  <div className="mt-1 font-semibold text-zinc-900">
                     {topic.title}
                   </div>
-                  <div className="mt-1 line-clamp-3 text-[11px] text-zinc-600">
+                  <div className="mt-2 line-clamp-3 text-xs text-zinc-600">
                     {topic.promptKo}
                   </div>
-                  <div className="mt-2 text-[10px] text-zinc-500">
-                    포함 구절 수: {topic.verses.length}개
+                  <div className="mt-3 text-[10px] text-zinc-500">
+                    구절 {topic.verses.length}개
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </section>
@@ -435,44 +491,45 @@ export default function Home() {
           {/* How to use */}
           <section
             id="how-to-use"
-            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm"
+            className="scroll-mt-24 rounded-3xl border border-sky-200/60 bg-gradient-to-br from-sky-50/80 to-cyan-50/80 p-8 shadow-xl shadow-sky-500/10 md:p-10"
           >
-            <h2 className="text-sm font-semibold tracking-tight text-zinc-900">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900">
               사용법 · How To Use
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
-              GitHub README와 동일한 흐름을, 화면에서 바로 확인할 수 있도록
-              정리했습니다.
+            <p className="mt-2 text-sm text-zinc-600">
+              왼쪽 메뉴로 섹션을 이동하며 단계별로 따라 하세요.
             </p>
-            <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-xs text-zinc-700">
-              <li>왼쪽(또는 상단)의 섹션 링크로 전체 구조를 훑어봅니다.</li>
-              <li>“실시간 도구” 섹션으로 이동합니다.</li>
-              <li>왼쪽에서 관심 있는 주제를 선택합니다.</li>
-              <li>오른쪽에서 대상, 상황, 성경 지식 수준을 선택합니다.</li>
-              <li>
-                아래 textarea에 생성된 프롬프트를 복사해 ChatGPT/Claude 등
-                원하는 AI 도구에 붙여넣습니다.
-              </li>
-              <li>
-                생성된 설명/기도문/적용을 검토하고, 필요하면 수정하여
-                전도/설교/성경공부/블로그/뉴스레터 등에 활용합니다.
-              </li>
+            <ol className="mt-6 space-y-3 pl-4 text-sm text-zinc-700">
+              {[
+                "왼쪽 사이드바에서 섹션을 눌러 해당 위치로 스크롤합니다.",
+                "「실시간 도구」 섹션으로 이동합니다.",
+                "주제를 선택하고, 대상·상황·성경 지식 수준을 설정합니다.",
+                "생성된 프롬프트를 복사해 ChatGPT/Claude 등 AI 도구에 붙여넣습니다.",
+                "설명·기도문·적용을 요청하고, 전도/설교/성경공부/블로그에 활용합니다.",
+              ].map((step, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-200/80 text-xs font-bold text-sky-900">
+                    {i + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
             </ol>
           </section>
         </div>
       </div>
 
-      {/* Bottom-right GitHub shortcut */}
+      {/* Bottom-right: GitHub link */}
       <a
         href="https://github.com/henrynkoh/kjv-words-1"
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-6 right-6 inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-xs font-medium text-zinc-50 shadow-lg ring-1 ring-white/10 hover:bg-zinc-700"
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-xl ring-2 ring-white/10 transition hover:bg-zinc-700 hover:shadow-2xl"
+        aria-label="View on GitHub"
       >
-        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+        <Github className="h-5 w-5" />
         View on GitHub
       </a>
     </div>
   );
 }
-

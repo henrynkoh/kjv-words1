@@ -1,18 +1,13 @@
-export type Verse = {
-  id: string;
-  reference: string;
-  kjv: string;
-  korean: string;
-};
+import { churchNotBuildingVerses } from "./verses-church";
+import { eastWestVerses } from "./verses-east-west";
+import { melchizedekVerses } from "./verses-melchizedek";
+import { interpretationPrincipleVerses } from "./verses-interpretation";
+import { selectionCriteriaVerses } from "./verses-selection";
+import { truthPillarVerses } from "./verses-truth-pillar";
+import { whyTragedyVerses } from "./verses-tragedy";
+import type { Topic, Verse } from "./types";
 
-export type Topic = {
-  id: string;
-  category: string;
-  title: string;
-  promptKo: string;
-  description?: string;
-  verses: Verse[];
-};
+export type { Topic, Verse } from "./types";
 
 export const topics: Topic[] = [
   {
@@ -259,6 +254,62 @@ export const topics: Topic[] = [
           "그가 그분 앞에서 연한 초목같이, 마른 땅에서 나온 뿌리같이 자라리니 그에게는 모양도 없고 우아함도 없으며 우리가 그를 볼 때에 그를 흠모할 만한 아름다움이 없도다.",
       },
     ],
+  },
+  {
+    id: "east-and-west",
+    category: "결단과 방향",
+    title: "동과 서는 반대 방향입니다",
+    promptKo: "동쪽(세상, 죄, 죽음)과 서쪽(하나님, 빛, 생명)이 공존할 수 없음을 깨닫고, 동쪽과 결별하여 서쪽으로 나아가는 결단을 나누기 위한 주제입니다. 거듭난 후에도 세상에 미련을 두거나 숨겨둔 우상이 있으면 풍성한 복을 누리지 못함을 경고합니다.",
+    verses: eastWestVerses,
+  },
+  {
+    id: "church-not-building",
+    category: "교회",
+    title: "교회는 건물이 아닙니다",
+    promptKo: "교회와 성전은 거듭난 성도 자신과 주님과의 결합임을 나눕니다. 장소(건물)는 교제를 돕는 수단일 뿐 본질이 아니며, 성도 개개인이 곧 성령님이 거하시는 성전입니다.",
+    verses: churchNotBuildingVerses,
+  },
+  {
+    id: "selection-criteria",
+    category: "선택",
+    title: "선택의 기준",
+    promptKo: "어떤 교회를 선택할지, 진리의 문을 어떻게 찾을지에 대한 말씀입니다. 참된 교회는 건물의 화려함이 아닌, 영생의 복음이 선포되고 그 복음으로 생명이 태어나고 있는지로 판단해야 합니다.",
+    verses: selectionCriteriaVerses,
+  },
+  {
+    id: "interpretation-principles",
+    category: "성경 공부",
+    title: "성경 해석의 원칙",
+    promptKo: "성경 해석의 기준: 논리적 일관성, 반복되는 패턴(이사야 28:10), 예수 그리스도 중심, 기초 원리(젖)의 숙달 후 단단한 음식. 성경 공부의 목적은 지식의 자랑이 아니라 하나님의 원리를 찾아 삶에 적용하고 구원의 소망을 견고히 하는 것입니다.",
+    verses: interpretationPrincipleVerses,
+  },
+  {
+    id: "why-tragedy",
+    category: "고난과 섭리",
+    title: "하나님은 왜 비극적인 일들을 허락하실까?",
+    promptKo: "이 세상이 현재 사탄의 왕국임을 인정하는 데서 시작하여, 하나님의 공정한 보상과 성도가 비극으로부터 자신을 지키는 실천적 대안을 나눕니다. 비극의 원인은 인간이 통치권을 넘겨준 사탄의 왕국이기 때문이며, 하나님은 모든 억울함을 완벽하게 보상하십니다.",
+    verses: whyTragedyVerses,
+  },
+  {
+    id: "truth-pillar",
+    category: "진리와 예정",
+    title: "진리의 기둥과 터, 하나님의 목적과 예정",
+    promptKo: "교회는 살아 계신 하나님의 집이요 진리의 기둥과 터입니다. 하나님의 정하신 목적, 미리 아심, 예정, 선택받은 자들에 대한 말씀을 나눕니다.",
+    verses: truthPillarVerses,
+  },
+  {
+    id: "melchizedek",
+    category: "제사장과 왕국",
+    title: "멜기세덱과 제사장 예수·남편 예수",
+    promptKo: "멜기세덱의 등장, 하늘에 있는 성소의 제사장, 왕과 제사장의 겸직, 새 하늘 새 땅의 성전, 오순절 성령 강림과 주의 날, 그리스도와 교회(남편과 아내)의 관계를 나눕니다. 제사장 예수(환란/유대인 복음)와 남편 예수(은혜/바울 복음)의 구분을 성경 구절로 살펴봅니다.",
+    verses: melchizedekVerses,
+  },
+  {
+    id: "core-teachings",
+    category: "예수님 말씀과 교훈",
+    title: "예수님 말씀과 핵심 교훈 요약",
+    promptKo: "예수님이 행한 일을 믿지 않으면 죄값을 스스로 갚아야 함; 기록되지 않은 많은 기적을 행한 것은 나를 믿고 영생을 얻도록 하기 위함; 아버지가 나를 보낸 것 같이 나도 너희를 보내노니 성령을 받으라; 보혜사 성령이 오시면 이른 말을 생각나게 하고 모른 것은 알려주시리라; 성령을 따르는 자에게는 정죄함이 없음; 스스로 점검하라—성령 안에 있는지 악한 영을 따르는지; 하나님 뜻과 사람의 교훈을 분별하라; 율법의 행위로는 의롭게 될 자가 없고 율법은 죄를 알게 하신 목적; 하나님의 뜻을 행하는 것은 하나님이 보내신 자를 믿는 것; 이전 기록은 우리의 배움을 위함. 나세렛 예수는 누구신가, 지옥·죽음·하나님의 일·말씀 사모·바르게 나누어 공부하라 등 핵심 질문에 대한 말씀으로 대화할 수 있습니다.",
+    verses: selectionCriteriaVerses.slice(0, 8),
   },
 ];
 
