@@ -1,0 +1,264 @@
+export type Verse = {
+  id: string;
+  reference: string;
+  kjv: string;
+  korean: string;
+};
+
+export type Topic = {
+  id: string;
+  category: string;
+  title: string;
+  promptKo: string;
+  description?: string;
+  verses: Verse[];
+};
+
+export const topics: Topic[] = [
+  {
+    id: "life-and-choice",
+    category: "생명과 선택",
+    title: "생명과 선택에 대하여",
+    promptKo: "사람의 영과 짐승의 영, 그리고 생명과 사망 가운데 생명을 택하라는 하나님의 부르심을 함께 나누기 위한 주제입니다.",
+    verses: [
+      {
+        id: "eccl-3-21",
+        reference: "전도서 3:21",
+        kjv: "Who knoweth the spirit of man that goeth upward, and the spirit of the beast that goeth downward to the earth?",
+        korean: "위로 올라가는 사람의 영과 땅으로 내려가는 짐승의 영을 아는 자가 누구냐?",
+      },
+      {
+        id: "deut-30-19",
+        reference: "신명기 30:19",
+        kjv: "I call heaven and earth to record this day against you, that I have set before you life and death, blessing and cursing: therefore choose life, that both thou and thy seed may live:",
+        korean:
+          "내가 이 날 하늘과 땅을 불러 너희를 대적하여 증언하게 하노라. 내가 생명과 사망과 복과 저주를 네 앞에 두었은즉 그러므로 너와 네 씨가 살기 위하여 생명을 택하라.",
+      },
+    ],
+  },
+  {
+    id: "narrow-gate",
+    category: "구원과 진리",
+    title: "좁은 문과 진리를 찾는 태도",
+    promptKo: "좁은 문으로 들어가라 하신 말씀과, 전심으로 하나님을 찾는 자에게 주시는 약속을 나누는 주제입니다.",
+    verses: [
+      {
+        id: "mt-7-13-14",
+        reference: "마태복음 7:13-14",
+        kjv: "Enter ye in at the strait gate: for wide is the gate, and broad is the way, that leadeth to destruction, and many there be which go in thereat: Because strait is the gate, and narrow is the way, which leadeth unto life, and few there be that find it.",
+        korean:
+          "너희는 좁은 문으로 들어가라. 멸망으로 인도하는 문은 넓고 그 길이 넓어 그리로 들어가는 자가 많고 생명으로 인도하는 문은 좁고 그 길이 협착하여 그것을 찾는 자가 적으니라.",
+      },
+      {
+        id: "jer-29-13",
+        reference: "예레미야 29:13",
+        kjv: "And ye shall seek me, and find me, when ye shall search for me with all your heart.",
+        korean: "또 너희가 너희의 온 마음을 다하여 나를 찾으면 나를 찾고 나를 만나리라.",
+      },
+    ],
+  },
+  {
+    id: "false-workers-discernment",
+    category: "분별",
+    title: "거짓 사역자와 참된 분별",
+    promptKo: "빛의 천사로 가장하는 사탄과 거짓 사역자들을 분별하도록 돕는 말씀들입니다.",
+    verses: [
+      {
+        id: "2cor-11-13-15",
+        reference: "고린도후서 11:13-15",
+        kjv: "For such are false apostles, deceitful workers, transforming themselves into the apostles of Christ. And no marvel; for Satan himself is transformed into an angel of light. Therefore it is no great thing if his ministers also be transformed as the ministers of righteousness; whose end shall be according to their works.",
+        korean:
+          "그러한 자들은 거짓 사도요 속이는 일꾼이며 자기를 그리스도의 사도로 가장하는 자들이니라. 그것은 결코 이상한 일이 아니니 사탄도 자기를 빛의 천사로 가장하느니라. 그러므로 그의 사역자들 또한 의의 사역자로 가장한다 하여도 그것은 결코 큰 일이 아니니라. 그들의 마지막은 그들의 행위대로 되리라.",
+      },
+    ],
+  },
+  {
+    id: "eternal-life-in-christ",
+    category: "영생과 복음",
+    title: "영생과 예수 그리스도를 믿는 믿음",
+    promptKo:
+      "성경이 증언하는 예수 그리스도와, 그분을 믿는 믿음을 통해 얻는 영존하는 생명에 대한 말씀들입니다.",
+    verses: [
+      {
+        id: "jn-5-39",
+        reference: "요한복음 5:39",
+        kjv: "Search the scriptures; for in them ye think ye have eternal life: and they are they which testify of me.",
+        korean:
+          "성경 기록들을 탐구하라. 너희가 그것들 안에서 영생을 얻는 줄로 생각하거니와 그것들은 곧 나에 대하여 증언하는 것들이니라.",
+      },
+      {
+        id: "jn-6-40",
+        reference: "요한복음 6:40",
+        kjv: "And this is the will of him that sent me, that every one which seeth the Son, and believeth on him, may have everlasting life: and I will raise him up at the last day.",
+        korean:
+          "나를 보내신 분의 뜻은 이것이니 곧 아들을 보고 그를 믿는 자마다 영존하는 생명을 얻는 것이니라. 마지막 날에 내가 그를 일으키리라.",
+      },
+      {
+        id: "jn-12-50",
+        reference: "요한복음 12:50",
+        kjv: "And I know that his commandment is life everlasting: whatsoever I speak therefore, even as the Father said unto me, so I speak.",
+        korean:
+          "나는 그분의 명령이 영존하는 생명인 줄 아노라. 그러므로 내가 무엇을 말하든지 아버께서 내게 말씀하신 그대로 말하노라.",
+      },
+      {
+        id: "1pet-1-9",
+        reference: "베드로전서 1:9",
+        kjv: "Receiving the end of your faith, even the salvation of your souls.",
+        korean: "너희 믿음의 결말 곧 너희 혼의 구원을 받았기 때문이라.",
+      },
+      {
+        id: "eph-2-8",
+        reference: "에베소서 2:8",
+        kjv: "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:",
+        korean:
+          "너희가 믿음을 통해 은혜로 구원을 받았나니 그것은 너희 자신에게서 난 것이 아니요 하나님의 선물이라.",
+      },
+    ],
+  },
+  {
+    id: "assurance-of-faith",
+    category: "믿음의 확신",
+    title: "믿음의 확신에 관한 예시",
+    promptKo: "믿음의 확신 가운데 나아가도록 돕는 말씀들을 모은 주제입니다.",
+    verses: [
+      {
+        id: "lk-1-1",
+        reference: "누가복음 1:1",
+        kjv: "Forasmuch as many have taken in hand to set forth in order a declaration of those things which are most surely believed among us,",
+        korean:
+          "우리 가운데서 가장 확실히 믿어지는 그 일들에 관하여 차례대로 선언문을 작성하려고 손을 댄 사람이 많으므로",
+      },
+      {
+        id: "heb-10-22",
+        reference: "히브리서 10:22",
+        kjv: "Let us draw near with a true heart in full assurance of faith, having our hearts sprinkled from an evil conscience, and our bodies washed with pure water.",
+        korean:
+          "우리 마음이 뿌림을 받아 악한 양심으로부터 벗어났고 우리 몸은 순수한 물로 씻겼으니 우리가 믿음의 충만한 확신 속에서 진실한 마음으로 가까이 다가가자.",
+      },
+      {
+        id: "acts-8-37",
+        reference: "사도행전 8:37",
+        kjv: "And Philip said, If thou believest with all thine heart, thou mayest. And he answered and said, I believe that Jesus Christ is the Son of God.",
+        korean:
+          "빌립이 이르되, 만일 당신이 마음을 다하여 믿으면 가능하니라, 하니 그가 응답하여 이르되, 예수 그리스도께서 하나님의 아들이심을 내가 믿노라, 하니라.",
+      },
+    ],
+  },
+  {
+    id: "discipline-and-ages",
+    category: "심판과 징계",
+    title: "심판과 징계, 그리고 시대적 구분",
+    promptKo:
+      "주님의 징계와 의롭게 하심, 그리고 시대적 구분 속에서 복음을 바르게 이해하도록 돕는 말씀들입니다.",
+    verses: [
+      {
+        id: "1cor-11-32",
+        reference: "고린도전서 11:32",
+        kjv: "But when we are judged, we are chastened of the Lord, that we should not be condemned with the world.",
+        korean:
+          "우리가 심판을 받으면 주께 징계를 받나니 이것은 우리가 세상과 함께 정죄받지 아니하게 하려 함이라.",
+      },
+      {
+        id: "rom-4-2-3",
+        reference: "로마서 4:2-3",
+        kjv: "For if Abraham were justified by works, he hath whereof to glory; but not before God. For what saith the scripture? Abraham believed God, and it was counted unto him for righteousness.",
+        korean:
+          "만일 아브라함이 행위로 의롭게 되었으면 그에게 자랑할 것이 있으려니와 하나님 앞에서는 없느니라. 성경 기록이 무엇이라 말하느냐? 아브라함이 하나님을 믿으매 그것을 그에게 의로 여기셨느니라, 하느니라.",
+      },
+      {
+        id: "jam-2-21-24",
+        reference: "야고보서 2:21, 24",
+        kjv: "Was not Abraham our father justified by works, when he had offered Isaac his son upon the altar? ... Ye see then how that by works a man is justified, and not by faith only.",
+        korean:
+          "우리 조상 아브라함이 자기 아들 이삭을 제단 위에 드릴 때에 행위로 의롭게 되지 아니하였느냐? ... 그런즉 사람이 행위로 의롭게 되고 단지 믿음으로만 되지 아니함을 너희가 보느니라.",
+      },
+      {
+        id: "gal-2-7-8",
+        reference: "갈라디아서 2:7-8",
+        kjv: "But contrariwise, when they saw that the gospel of the uncircumcision was committed unto me, as the gospel of the circumcision was unto Peter; (For he that wrought effectually in Peter to the apostleship of the circumcision, the same was mighty in me toward the Gentiles:)",
+        korean:
+          "도리어 베드로에게 할례자들의 복음이 맡겨진 것 같이 무할례자들의 복음이 내게 맡겨진 것을 그들이 보았는데 (베드로 안에서 효력 있게 일하사 할례자들을 위한 사도 직분에 이르게 하신 분께서 내 안에서도 강력하게 일하사 이방인들을 향하게 하셨느니라.)",
+      },
+      {
+        id: "lk-12-48",
+        reference: "누가복음 12:48",
+        kjv: "... For unto whomsoever much is given, of him shall be much required: and to whom men have committed much, of him they will ask the more.",
+        korean:
+          "... 누구든지 많이 받은 자에게는 사람들이 많이 요구할 것이요, 사람들이 많이 맡긴 자에게는 더 많이 달라고 하리라.",
+      },
+      {
+        id: "1jn-3-9",
+        reference: "요한일서 3:9",
+        kjv: "Whosoever is born of God doth not commit sin; for his seed remaineth in him: and he cannot sin, because he is born of God.",
+        korean:
+          "누구든지 하나님에게서 난 자는 죄를 범하지 아니하나니 이는 그분의 씨가 그 속에 머물러 있기 때문이라. 그는 하나님에게서 났으므로 죄를 지을 수 없느니라.",
+      },
+      {
+        id: "mt-23-15",
+        reference: "마태복음 23:15",
+        kjv: "Woe unto you, scribes and Pharisees, hypocrites! for ye compass sea and land to make one proselyte, and when he is made, ye make him twofold more the child of hell than yourselves.",
+        korean:
+          "서기관들과 바리새인들, 위선자들아, 너희에게 화가 있을지어다! 너희가 개종자 하나를 만들기 위해 바다와 육지를 두루 다니다가 만들면 그를 너희보다 두 배나 더 지옥 자식이 되게 하는도다.",
+      },
+    ],
+  },
+  {
+    id: "persecution-and-life",
+    category: "박해와 성도의 생활",
+    title: "박해와 성도의 생활",
+    promptKo:
+      "그리스도 예수 안에서 경건하게 살고자 하는 자들이 겪는 박해와, 성도의 삶에 대한 권면을 모은 주제입니다.",
+    verses: [
+      {
+        id: "2tim-3-12",
+        reference: "디모데후서 3:12",
+        kjv: "Yea, and all that will live godly in Christ Jesus shall suffer persecution.",
+        korean:
+          "참으로 그리스도 예수님 안에서 경건하게 살고자 하는 모든 자는 박해를 받으리라.",
+      },
+      {
+        id: "2tim-1-8",
+        reference: "디모데후서 1:8",
+        kjv: "Be not thou therefore ashamed of the testimony of our Lord, nor of me his prisoner: but be thou partaker of the afflictions of the gospel according to the power of God;",
+        korean:
+          "그러므로 너는 우리 주의 증언과 그분의 갇힌 자 된 나를 부끄러워하지 말고 오직 하나님의 권능에 따라 복음의 고난에 참여하는 자가 되라.",
+      },
+      {
+        id: "mt-5-11-12",
+        reference: "마태복음 5:11-12",
+        kjv: "Blessed are ye, when men shall revile you, and persecute you, and shall say all manner of evil against you falsely, for my sake. Rejoice, and be exceeding glad: for great is your reward in heaven: for so persecuted they the prophets which were before you.",
+        korean:
+          "나로 인해 사람들이 너희를 욕하고 박해하며 너희를 대적하여 거짓으로 온갖 종류의 악한 말을 할 때에 너희에게 복이 있나니 기뻐하고 즐거워하라. 하늘에서 너희의 보상이 크니라. 그들이 너희 앞에 있던 대언자들을 이같이 박해하였느니라.",
+      },
+      {
+        id: "acts-2-42",
+        reference: "사도행전 2:42",
+        kjv: "And they continued stedfastly in the apostles' doctrine and fellowship, and in breaking of bread, and in prayers.",
+        korean:
+          "그들이 흔들리지 아니하며 사도들의 교리와 교제 안에 머물고 빵을 나누며 기도하더라.",
+      },
+      {
+        id: "heb-5-12",
+        reference: "히브리서 5:12",
+        kjv: "For when for the time ye ought to be teachers, ye have need that one teach you again which be the first principles of the oracles of God; and are become such as have need of milk, and not of strong meat.",
+        korean:
+          "시간으로 보건대 너희가 마땅히 가르치는 자들이 되었어야 할 터이나 하나님의 말씀들의 기초 원리들을 다시 누군가에게 배워야 할 필요가 너희에게 있나니 너희가 단단한 음식이 아니라 젖을 먹어야 하는 자들이 되었도다.",
+      },
+      {
+        id: "titus-2-10",
+        reference: "디도서 2:10",
+        kjv: "Not purloining, but shewing all good fidelity; that they may adorn the doctrine of God our Saviour in all things.",
+        korean:
+          "가로채지 말고 온전히 선한 신실함을 보이게 하라. 이것은 그들이 모든 일에서 하나님 곧 우리 구원자의 교리를 아름답게 꾸미게 하려 함이라.",
+      },
+      {
+        id: "isa-53-2",
+        reference: "이사야 53:2",
+        kjv: "For he shall grow up before him as a tender plant, and as a root out of a dry ground: he hath no form nor comeliness; and when we shall see him, there is no beauty that we should desire him.",
+        korean:
+          "그가 그분 앞에서 연한 초목같이, 마른 땅에서 나온 뿌리같이 자라리니 그에게는 모양도 없고 우아함도 없으며 우리가 그를 볼 때에 그를 흠모할 만한 아름다움이 없도다.",
+      },
+    ],
+  },
+];
+
