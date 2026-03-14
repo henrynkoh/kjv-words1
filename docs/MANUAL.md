@@ -48,8 +48,21 @@
 - **Next.js** 기반. `npm run build`로 정적/서버 빌드 가능.
 - API 키·백엔드 DB 없이 동작하므로, 정적 호스팅(Vercel, Netlify 등)에 그대로 배포할 수 있습니다.
 
-## 8. 관련 문서
+## 8. 4주 커리큘럼 (Law vs Grace)
 
-- [QUICKSTARTER.md](QUICKSTARTER.md) — 5단계 빠른 시작.
-- [TUTORIAL.md](TUTORIAL.md) — 단계별 튜토리얼.
+앱 상단 **4-Week Curriculum** 또는 경로 `/curriculum`으로 들어가면, 율법과 은혜·왕국 복음과 은혜 복음·바울의 역할을 바르게 나누는 **4주 성경공부 프로그램**을 사용할 수 있습니다.
+
+- **커리큘럼 메인 (`/curriculum`)**: 프로그램 소개, 핵심 원칙(성경만 사용, 그리스도 터, 바울 공역자, 은혜 복음, 심판대 상급), 주차별·퀴즈·소개·홍보 링크.
+- **Week 1–4 (`/curriculum/week/1` ~ `/curriculum/week/4`)**: 각 주당 10개 구절. 각 구절마다 KJV 본문, 흠정역, 약 40단어 핵심문장, 그리고 해당 주 **논의점** 목록이 있습니다.
+- **Quizzes (`/curriculum/quizzes`)**: 4세트 × 10문항 객관식. 세트 선택 후 답 선택, **Show answers**로 정답·오답 표시 및 점수 확인.
+- **About the Program (`/curriculum/about`)**: 목적 문장, 배경 문장, 방법론(성경적 원칙), 기대 결과 문장.
+- **Promotion & Outreach (`/curriculum/promo`)**: YouTube Shorts·Twitter·TikTok·Facebook·LinkedIn용 문구, 이메일·뉴스레터·블로거 피치, 그리고 KJV/바른 나눔 관련 블로거·리소스 10선.
+
+데이터는 `src/data/curriculum-*.ts`에 있으며, 구절·퀴즈·문장 수정 시 해당 파일을 편집한 뒤 다시 빌드하면 됩니다.
+
+## 9. 관련 문서
+
+- [QUICKSTARTER.md](QUICKSTARTER.md) — 5단계 빠른 시작 + 4주 커리큘럼 빠른 시작.
+- [TUTORIAL.md](TUTORIAL.md) — 단계별 튜토리얼 + 커리큘럼 사용 단계.
+- [ADS.md](ADS.md) — 광고/홍보 문구 (Facebook, Instagram, Threads, Blogger, Naver Blog, Tistory, WordPress, Newsletter, Email + 4주 커리큘럼용).
 - 프로젝트 루트 [README.md](../README.md) — 개요 및 실행 방법.

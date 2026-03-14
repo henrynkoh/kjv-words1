@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, useRef } from "react";
 import { topics } from "@/data/topics";
+import Link from "next/link";
 import {
   BookOpen,
   Github,
@@ -11,6 +12,7 @@ import {
   Copy,
   ChevronRight,
   Menu,
+  BookMarked,
 } from "lucide-react";
 
 type AudienceLevel =
@@ -279,6 +281,13 @@ export default function Home() {
                   <strong className="text-zinc-700">왼쪽 사이드바</strong>에서 섹션을 눌러 이동하고, 아래에서 기능과 실시간 도구를
                   한눈에 경험해 보세요.
                 </p>
+                <Link
+                  href="/curriculum"
+                  className="mt-2 inline-flex items-center gap-2 rounded-xl bg-violet-100 px-4 py-2.5 text-sm font-semibold text-violet-800 transition hover:bg-violet-200"
+                >
+                  <BookMarked className="h-4 w-4" />
+                  4-Week Curriculum: Law vs Grace (Seattle)
+                </Link>
               </div>
               <div className="flex w-full flex-col gap-3 rounded-2xl bg-white/95 p-4 shadow-lg ring-1 ring-emerald-100 md:max-w-sm">
                 <div className="flex items-center gap-2 font-semibold text-zinc-900">

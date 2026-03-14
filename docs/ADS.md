@@ -2,17 +2,24 @@
 
 **How to use:** Copy the block for each platform as-is or shorten to fit limits. Replace `[Your URL]` with your app or landing page (e.g. `https://your-site.vercel.app`). Replace `[이름]` / `[Your name]` where needed.
 
-| Platform | Section |
-|----------|---------|
-| [Facebook](#facebook) | Headline + primary text (KO/EN) |
-| [Instagram](#instagram) | Caption (KO/EN) + hashtags |
-| [Threads](#threads) | Post (KO/EN) |
-| [Blogger](#blogger) | Title + body |
-| [Naver Blog](#naver-blog-네이버-블로그) | 제목 + 본문 |
-| [Tistory](#tistory-티스토리) | 제목 + 본문 |
-| [WordPress](#wordpress) | Title + body |
-| [Newsletter](#newsletter) | Subject + body (KO/EN) |
-| [Email](#email) | Subject + body (KO/EN) |
+- **Part 1** — Main app (topic-based verses + AI prompts).
+- **Part 2** — 4-Week Curriculum (Law vs Grace · Seattle meetup).
+
+| Platform | Part 1 | Part 2 (Curriculum) |
+|----------|--------|----------------------|
+| [Facebook](#facebook) | Headline + primary text (KO/EN) | Curriculum block |
+| [Instagram](#instagram) | Caption (KO/EN) + hashtags | Curriculum block |
+| [Threads](#threads) | Post (KO/EN) | Curriculum block |
+| [Blogger](#blogger) | Title + body | Curriculum block |
+| [Naver Blog](#naver-blog-네이버-블로그) | 제목 + 본문 | Curriculum block |
+| [Tistory](#tistory-티스토리) | 제목 + 본문 | Curriculum block |
+| [WordPress](#wordpress) | Title + body | Curriculum block |
+| [Newsletter](#newsletter) | Subject + body (KO/EN) | Curriculum block |
+| [Email](#email) | Subject + body (KO/EN) | Curriculum block |
+
+---
+
+# Part 1 — Main app (주제별 말씀 + AI 프롬프트)
 
 ---
 
@@ -146,5 +153,134 @@ Hi [Name],
 KJV Words of Truth organizes KJV and Korean KJV verses by 29+ topics and generates AI prompts based on who you’re speaking to (unbeliever, new believer, mature believer) and the situation (evangelism, doubt, suffering, discipleship, or general).  
 One-click copy, then paste into ChatGPT or Claude and ask it to explain or apply the passage for that context. No API key; everything runs in the browser.  
 👉 [Your URL]  
+Best,  
+[Your name]
+
+---
+
+# Part 2 — 4-Week Curriculum (Law vs Grace · Seattle)
+
+*Use for promoting the 4-week KJV Bible study: rightly dividing Law & Grace, Kingdom vs Grace gospel, Paul's ministry. Replace [Your URL] with e.g. `https://yoursite.com/curriculum`.*
+
+---
+
+## Facebook (Curriculum)
+
+**Headline (optional):**  
+4주 성경공부 — 율법 vs 은혜, 바르게 나누는 KJV 프로그램 (Seattle)
+
+**Primary text (Korean):**  
+율법과 은혜, 왕국 복음과 은혜 복음, 바울의 13서신을 바르게 나누는 4주 KJV 성경공부입니다. 성경만 사용, 그리스도 터·바울 공역자·은혜 복음·심판대 상급을 다룹니다. 40구절(KJV+흠정역), 4세트 퀴즈, 프로그램 소개·홍보문까지 한곳에.  
+👉 [Your URL]/curriculum
+
+**Primary text (English):**  
+4-week KJV Bible study: rightly dividing Law & Grace, Kingdom vs Grace gospel, Paul's ministry. Scripture only — Christ as cornerstone, Paul as master builder. 40 verses (KJV + Korean), 4 quiz sets, program intro and promo copy.  
+👉 [Your URL]/curriculum
+
+**CTA:** Learn More / 참여하기
+
+---
+
+## Instagram (Curriculum)
+
+**Caption (Korean):**  
+📖 4주 커리큘럼 — 율법 vs 은혜, KJV로 바르게 나누기 (딤후 2:15). Week 1–4 각 10구절(KJV+흠정역+핵심문장), 논의점, 퀴즈 4×10문항. 성경만 사용, Seattle 모임 홍보용 문구도 제공.  
+🔗 [Your URL]/curriculum  
+#KJV #율법은혜 #바르게나누어 #성경공부 #Seattle #RightlyDividing #GraceGospel
+
+**Caption (English):**  
+📖 4-week curriculum: Law vs Grace, rightly dividing the word (2 Tim 2:15). 40 verses, discussion points, 4×10 quizzes. Scripture only.  
+🔗 [Your URL]/curriculum  
+#KJV #BibleStudy #RightlyDividing #LawVsGrace #GraceGospel #Seattle
+
+---
+
+## Threads (Curriculum)
+
+**Post (Korean, ~500자):**  
+4주 KJV 성경공부 — 율법과 은혜·왕국 복음과 은혜 복음·바울의 역할을 바르게 나누는 프로그램. 성경만 사용, 40구절(KJV+흠정역), 4세트 퀴즈, 목적·배경·방법론·홍보문까지. Seattle 등 지역 모임용.  
+👉 [Your URL]/curriculum
+
+**Post (English):**  
+4-week KJV study: rightly dividing Law & Grace, Kingdom vs Grace gospel, Paul's ministry. Scripture only, 40 verses, 4 quiz sets, program statements and promo copy for meetups.  
+👉 [Your URL]/curriculum
+
+---
+
+## Blogger (Curriculum)
+
+**Title:** 4주 성경공부 — 율법 vs 은혜, 바르게 나누는 KJV 프로그램 (Seattle)
+
+**Body:**  
+율법과 은혜, 왕국 복음과 은혜 복음, 바울의 13서신을 구분하는 4주 KJV 성경공부 프로그램입니다. 성경만 사용하며, 그리스도를 터로, 바울을 공역자로 둡니다. Week 1–4 각 10구절(KJV+흠정역+핵심문장), 논의점, 4세트×10문항 퀴즈, 목적·배경·방법론·기대 결과, SNS·이메일·블로거용 홍보문과 KJV/바른 나눔 리소스 10선을 제공합니다. Seattle 등 지역 모임 홍보에 활용할 수 있습니다.  
+👉 [Your URL]/curriculum
+
+---
+
+## Naver Blog (네이버 블로그) — Curriculum
+
+**제목:** 4주 KJV 성경공부 — 율법 vs 은혜, 바르게 나누는 프로그램 (Seattle)
+
+**본문:**  
+딤후 2:15처럼 말씀을 바르게 나누려면 율법과 은혜, 왕국 복음과 은혜 복음, 바울의 역할 구분이 필요합니다. 이 4주 프로그램은 KJV만 사용해 40구절(KJV+흠정역+핵심문장), 주차별 논의점, 4세트 퀴즈, 프로그램 소개·홍보문을 한곳에 모았습니다. 그리스도 터, 바울 공역자, 은혜 복음, 심판대 상급을 다룹니다. Seattle 등 지역 모임 홍보용 SNS·이메일·블로거 문구도 포함.  
+👉 [Your URL]/curriculum  
+#KJV #율법은혜 #바르게나누어 #성경공부 #Seattle #은혜복음
+
+---
+
+## Tistory (티스토리) — Curriculum
+
+**제목:** 4주 커리큘럼 — Law vs Grace, KJV로 바르게 나누기 (Seattle)
+
+**본문:**  
+율법과 은혜·왕국 복음과 은혜 복음·바울의 13서신을 바르게 나누는 4주 KJV 성경공부입니다. 성경만 사용, 40구절(KJV+흠정역+핵심문장), 논의점, 4×10 퀴즈, 목적·배경·방법론·기대 결과, SNS·이메일·블로거 홍보문과 KJV/바른 나눔 리소스 10선 제공. Seattle 등 모임 홍보에 그대로 복사해 쓰실 수 있습니다.  
+👉 [Your URL]/curriculum
+
+---
+
+## WordPress (Curriculum)
+
+**Title:** 4-Week KJV Bible Study — Law vs Grace, Rightly Dividing the Word (Seattle)
+
+**Body:**  
+A 4-week program that rightly divides Law and Grace, Kingdom gospel and Grace gospel, and Paul's ministry, using the KJV only. Christ as cornerstone, Paul as master builder. Includes 40 verses (KJV + Korean + key passage), discussion points per week, 4 quiz sets (10 questions each), purpose and background statements, methodology, expected outcomes, and ready-to-use promo copy for SNS, email, newsletter, and blogger outreach—including a list of 10 KJV/right-division resources. Suited for Seattle and other local meetups.  
+👉 [Your URL]/curriculum
+
+---
+
+## Newsletter (Curriculum)
+
+**Subject (Korean):** 4주 성경공부 소개 — 율법 vs 은혜, KJV로 바르게 나누기 (Seattle)  
+**Subject (English):** 4-Week KJV Study — Law vs Grace, Rightly Dividing the Word (Seattle)
+
+**Body (Korean):**  
+안녕하세요, [이름]님.  
+4주 KJV 성경공부 프로그램을 소개합니다. 율법과 은혜, 왕국 복음과 은혜 복음, 바울의 역할을 성경만으로 바르게 나누는 내용입니다. 40구절(KJV+흠정역), 주차별 논의점, 4세트 퀴즈, 프로그램 소개·홍보문을 제공하며, Seattle 등 지역 모임 홍보용 SNS·이메일·블로거 문구도 활용할 수 있습니다.  
+[CTA: 커리큘럼 보기 → [Your URL]/curriculum]
+
+**Body (English):**  
+Hi [First name],  
+We're sharing a 4-week KJV Bible study that rightly divides Law & Grace, Kingdom vs Grace gospel, and Paul's ministry. Scripture only — 40 verses (KJV + Korean), discussion points, 4 quiz sets, and program statements plus promo copy for SNS, email, and blogger outreach (e.g. Seattle meetups).  
+[CTA: View curriculum → [Your URL]/curriculum]
+
+---
+
+## Email (Curriculum)
+
+**Subject (Korean):** 4주 KJV 성경공부 — 율법 vs 은혜, 바르게 나누는 프로그램 (Seattle)
+
+**Body (Korean):**  
+[이름]님, 안녕하세요.  
+율법과 은혜·왕국 복음과 은혜 복음·바울의 13서신을 바르게 나누는 4주 KJV 성경공부 프로그램을 안내합니다. 성경만 사용하며, 40구절(KJV+흠정역+핵심문장), 주차별 논의점, 4세트 퀴즈, 목적·배경·방법론·기대 결과, SNS·이메일·블로거용 홍보문과 KJV/바른 나눔 리소스 10선을 제공합니다. Seattle 등 지역 모임 홍보에 활용해 보세요.  
+👉 [Your URL]/curriculum  
+감사합니다.  
+[Your name]
+
+**Subject (English):** 4-Week KJV Bible Study — Law vs Grace (Seattle)
+
+**Body (English):**  
+Hi [Name],  
+This 4-week KJV program focuses on rightly dividing Law and Grace, Kingdom vs Grace gospel, and Paul's ministry. Scripture only — 40 verses (KJV + Korean + key passage), discussion points, 4 quiz sets, program statements, and promo copy for SNS, email, and blogger outreach (including 10 KJV/right-division resources). Suitable for Seattle and other local meetups.  
+👉 [Your URL]/curriculum  
 Best,  
 [Your name]

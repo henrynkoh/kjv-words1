@@ -2,35 +2,55 @@
 
 # 📖 KJV Words of Truth
 
-**Rightly dividing the word of truth** (2 Timothy 2:15)
+**Rightly dividing the word of truth** — *2 Timothy 2:15*
 
 말씀을 바르게 나누어 · 대상·상황·지식 수준에 맞게 진리를 전하는 **Faith & AI Study Tool**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
-[![KJV](https://img.shields.io/badge/KJV-%2B%20흠정역-8B4513?style=flat-square)](#-topics--주제)
-[![No API Key](https://img.shields.io/badge/No%20API%20Key-Browser%20only-green?style=flat-square)](#-features--기능)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
+[![KJV](https://img.shields.io/badge/KJV-%2B%20흠정역-8B4513?style=for-the-badge)](#-topics--주제)
+[![No API](https://img.shields.io/badge/No%20API%20Key-Browser%20only-brightgreen?style=for-the-badge)](#-features--기능)
+[![License](https://img.shields.io/badge/Open%20Source-MIT-yellow?style=for-the-badge)](#-github)
 
 </div>
 
 ---
 
-## 📑 Navigate · 빠른 이동 (click to scroll)
+## 📑 Navigate · 빠른 이동 (click any link to jump)
 
-| **Jump to** | **Section** |
-|-------------|-------------|
-| ⬇️ | [Overview](#-overview--개요) |
-| ⬇️ | [Features](#-features--기능) |
-| ⬇️ | [Topics](#-topics--주제) |
-| ⬇️ | [Functions](#-functions--주요-기능) |
-| ⬇️ | [How to Use](#-how-to-use--사용-방법) |
-| ⬇️ | [Getting Started](#-getting-started--시작하기) |
-| ⬇️ | [Documentation](#-documentation--문서) |
-| ⬇️ | [Project Structure](#-project-structure) |
-| ⬇️ | [Build & Deploy](#-build--deploy) |
-| ⬇️ | [GitHub →](#-github) |
+<table>
+<tr>
+<td width="280" valign="top">
 
-> 💡 **Tip:** Use the links above to jump to any section. On GitHub, the page scrolls to the chosen section.
+**⬇️ Jump to section**
+
+| | Section |
+|---|--------|
+| 🎯 | [Overview](#-overview--개요) |
+| ✨ | [Features](#-features--기능) |
+| 📘 | [4-Week Curriculum](#-4-week-curriculum--4주-커리큘럼) |
+| 📂 | [Topics](#-topics--주제) |
+| ⚙️ | [Functions](#-functions--주요-기능) |
+| 🚀 | [How to Use](#-how-to-use--사용-방법) |
+| 🏁 | [Getting Started](#-getting-started--시작하기) |
+| 📚 | [Documentation](#-documentation--문서) |
+| 📁 | [Project Structure](#-project-structure) |
+| 🛠 | [Build & Deploy](#-build--deploy) |
+| 🔗 | [**→ GitHub**](#-github) |
+
+</td>
+<td valign="top">
+
+**One place for KJV + 흠정역**
+
+- 29+ topics · AI prompts by audience & situation  
+- 4-week Law vs Grace curriculum · 40 verses · quizzes  
+- Copy once → paste into ChatGPT or Claude  
+- No API key · runs in the browser  
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -39,12 +59,26 @@
 KJV(킹제임스 성경)와 **흠정역** 구절을 **주제별**로 정리하고, **대상·상황·성경 지식 수준**에 맞는 **AI용 프롬프트**를 자동 생성하는 웹 도구입니다.  
 `kjv-faith-ai` 스타일을 참고하여, 전도·설교·성경공부·상담에 바로 활용할 수 있도록 설계되었습니다.
 
-| | |
-|:---:|:---|
-| 📜 | **29+ 주제** · 생명과 선택, 좁은 문, 영생과 믿음, 교회는 건물이 아님, 선악과, 성찬식, 기도, 주의 날, 일곱 신비 등 |
-| 🌐 | **KJV + 흠정역** · 각 구절을 영어·한글 동시 표기 |
-| 🤖 | **AI 프롬프트** · 한 번 클릭 복사 → ChatGPT·Claude 붙여넣기 |
-| 🔐 | **API 키 불필요** · 브라우저에서만 동작 |
+<table>
+<tr>
+<td align="center" width="25%">📜</td>
+<td align="center" width="25%">🌐</td>
+<td align="center" width="25%">🤖</td>
+<td align="center" width="25%">🔐</td>
+</tr>
+<tr>
+<td align="center"><b>29+ 주제</b></td>
+<td align="center"><b>KJV + 흠정역</b></td>
+<td align="center"><b>AI 프롬프트</b></td>
+<td align="center"><b>No API</b></td>
+</tr>
+<tr>
+<td align="center">생명·선택·진리·교회·선악과·성찬식·기도·주의 날·일곱 신비 등</td>
+<td align="center">영어·한글 동시 표기</td>
+<td align="center">한 번 클릭 복사 → ChatGPT·Claude</td>
+<td align="center">브라우저에서만 동작</td>
+</tr>
+</table>
 
 ---
 
@@ -52,12 +86,33 @@ KJV(킹제임스 성경)와 **흠정역** 구절을 **주제별**로 정리하�
 
 | Feature | 설명 |
 |--------|------|
-| 📚 **Topic-based study** | 29개 이상 주제로 말씀 정리 (생명과 선택, 좁은 문, 거짓 사역자 분별, 영생과 믿음, 박해와 성도, 동과 서, 교회는 건물이 아님, 선택의 기준, 성경 해석, 비극, 진리의 기둥, 멜기세덱, 선악과, 하나님의 아들들, 성찬식, 기도, 잘 사는 방법, 구약·신약 개관, 주의 날, 왜 소수만 천국, 선물로 받는 믿음, 하나님의 약속, 예수님 말씀·한글 요약·대화 질문, King James Only, 마태 24장, 마가 13장, 일곱 신비) |
+| 📚 **Topic-based study** | 29개 이상 주제 (생명과 선택, 좁은 문, 거짓 사역자 분별, 영생과 믿음, 박해와 성도, 동과 서, 교회는 건물이 아님, 선택의 기준, 성경 해석, 비극, 진리의 기둥, 멜기세덱, 선악과, 하나님의 아들들, 성찬식, 기도, 잘 사는 방법, 구약·신약 개관, 주의 날, 왜 소수만 천국, 선물로 받는 믿음, 하나님의 약속, 예수님 말씀·한글 요약·대화 질문, King James Only, 마태 24장, 마가 13장, 일곱 신비) |
 | 🌐 **KJV + 흠정역** | 각 구절을 영어 KJV와 한글 흠정역으로 동시 표기 |
 | 👥 **Audience / Situation / Knowledge** | 불신자·새신자·성도·교사·신학생·목회자 \| 전도·의심·고난·제자훈련·일반 \| 성경 지식 낮음·중간·높음 |
 | 📋 **AI prompt auto-generate** | 선택에 따라 프롬프트 문단 자동 생성 → **복사 버튼 한 번**으로 클립보드 |
 | 💬 **예수님 말씀·핵심 교훈** | 65개 한글 요약 문장 + 17개 대화·전도 질문 (해당 주제 선택 시 프롬프트에 자동 반영) |
 | 🔒 **No API key** | 프롬프트만 생성; 실제 대화는 사용 중인 AI 서비스(ChatGPT, Claude 등)에서 진행 |
+| 📘 **4-Week Curriculum** | Law vs Grace · 율법 vs 은혜 4주 프로그램 (40구절, KJV+흠정역, 퀴즈·프로그램 소개·홍보문) |
+
+---
+
+## 📘 4-Week Curriculum · 4주 커리큘럼
+
+**경로:** 메뉴 **4-Week Curriculum** 또는 **`/curriculum`** (배포 URL 기준)
+
+율법과 은혜, 왕국 복음과 은혜 복음, 바울의 13서신을 바르게 나누는 **4주 성경공부 프로그램**입니다. KJV만 사용, 성경으로 성경을 해석하며, 그리스도를 터로, 바울을 공역자로 둡니다.
+
+| 항목 | 내용 |
+|------|------|
+| **Week 1** | Foundation of Grace – Laying the Cornerstone (10구절) |
+| **Week 2** | The Grace Gospel – Building on the Foundation (10구절) |
+| **Week 3** | Right Division – Covenants and Paul's Role (10구절) |
+| **Week 4** | Building Wisely – Living Under Grace & Judgment Seat (10구절) |
+| **Quizzes** | 4세트 × 10문항 객관식 (정답 표시 가능) |
+| **About** | 목적·배경·방법론·기대 결과 문장 |
+| **Promo** | SNS·이메일·뉴스레터·블로거용 문구, KJV/바른 나눔 관련 리소스 10선 |
+
+자세한 사용법: [docs/QUICKSTARTER.md](docs/QUICKSTARTER.md) · [docs/MANUAL.md](docs/MANUAL.md) · [docs/TUTORIAL.md](docs/TUTORIAL.md)
 
 ---
 
@@ -203,14 +258,25 @@ npm run dev
 ```
 src/
 ├── app/
-│   ├── layout.tsx    # 앱 껍데기 (header/footer)
-│   ├── page.tsx      # 주제 선택, 대상/상황 설정, 프롬프트 생성 UI
-│   └── globals.css
+│   ├── layout.tsx           # 앱 껍데기 (header/footer, Curriculum 링크)
+│   ├── page.tsx             # 주제 선택, 대상/상황 설정, 프롬프트 생성 UI
+│   ├── globals.css
+│   └── curriculum/          # 4주 커리큘럼 (Law vs Grace)
+│       ├── page.tsx         # TOC, 소개, 주차별 링크
+│       ├── week/[n]/page.tsx   # Week 1–4 (40구절, 핵심문장, 논의점)
+│       ├── quizzes/page.tsx    # 4세트 × 10문항 퀴즈
+│       ├── about/page.tsx      # 목적·배경·방법론·기대 결과
+│       └── promo/page.tsx      # SNS·이메일·블로거용 문구, 리소스 10선
 ├── data/
-│   ├── types.ts      # Verse, Topic 타입
-│   ├── topics.ts     # 주제 목록
-│   ├── core-teachings-sayings.ts   # 한글 요약·대화 질문
-│   └── verses-*.ts   # 주제별 구절 (east-west, church, interpretation, …)
+│   ├── types.ts              # Verse, Topic 타입
+│   ├── topics.ts             # 주제 목록
+│   ├── curriculum-types.ts   # 커리큘럼·퀴즈 타입
+│   ├── curriculum-law-grace.ts   # 4주 40구절 (KJV+흠정역+핵심문장)
+│   ├── curriculum-quizzes.ts     # 4세트 퀴즈 + 정답
+│   ├── curriculum-program.ts    # 목적·배경·방법론·TOC
+│   ├── curriculum-promo.ts      # SNS/이메일/블로거 문구, 리소스 목록
+│   ├── core-teachings-sayings.ts
+│   └── verses-*.ts
 ```
 
 ---
@@ -229,8 +295,14 @@ npm run start
 ## 🔗 GitHub
 
 <p align="right">
-  <strong>→ Easy navigation to repository</strong><br>
+  <strong>→ Repository · easy navigation</strong><br><br>
   <a href="https://github.com/henrynkoh/kjv-words-1">
     <img src="https://img.shields.io/badge/View_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub" />
   </a>
 </p>
+
+<div align="right">
+
+[⬆ Back to top](#-kjv-words-of-truth)
+
+</div>
