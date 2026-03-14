@@ -5,6 +5,17 @@ import { interpretationPrincipleVerses } from "./verses-interpretation";
 import { selectionCriteriaVerses } from "./verses-selection";
 import { truthPillarVerses } from "./verses-truth-pillar";
 import { whyTragedyVerses } from "./verses-tragedy";
+import { treeOfKnowledgeVerses } from "./verses-tree-of-knowledge";
+import { communionVerses } from "./verses-communion";
+import { prayerVerses } from "./verses-prayer";
+import { livingWellVerses } from "./verses-living-well";
+import { bibleReadingVerses } from "./verses-bible-reading";
+import { dayOfLordVerses } from "./verses-day-of-lord";
+import { whyFewHeavenVerses } from "./verses-why-few-heaven";
+import { faithAsGiftVerses } from "./verses-faith-as-gift";
+import { godsPromiseVerses } from "./verses-gods-promise";
+import { sonsOfGodVerses } from "./verses-sons-of-god";
+import { coreTeachingsVerses } from "./verses-core-teachings";
 import type { Topic, Verse } from "./types";
 
 export type { Topic, Verse } from "./types";
@@ -305,11 +316,81 @@ export const topics: Topic[] = [
     verses: melchizedekVerses,
   },
   {
+    id: "tree-of-knowledge",
+    category: "창세기",
+    title: "선악과를 만드신 이유",
+    promptKo: "선악과는 인간을 심판하기 위한 함정이 아니라, 하나님과의 사랑의 관계를 확인하기 위한 선택권이자, 죄에 빠졌을 때를 대비한 치료제(복음)였음을 나눕니다. 사랑은 강요될 수 없으며 선택의 자유가 있어야 합니다.",
+    verses: treeOfKnowledgeVerses,
+  },
+  {
+    id: "sons-of-god",
+    category: "창세기",
+    title: "창세기 6장 하나님의 아들들의 정체",
+    promptKo: "생명은 같은 종 안에서만 태어난다는 원칙. 하나님의 아들들을 천사로 보는 해석의 모순(천사는 살·뼈·피·성별이 없음)과, 한 피의 원칙·아담은 하나님의 아들이었음을 나눕니다. 예수님이 왜 우리와 똑같은 피를 가진 몸으로 오셔야 했는지 대속의 핵심과 연결합니다.",
+    verses: sonsOfGodVerses,
+  },
+  {
+    id: "communion",
+    category: "예배",
+    title: "성찬식의 본질",
+    promptKo: "성찬의 본질은 빵과 포도주를 먹는 행위가 아니라, 예수 그리스도의 몸과 피의 효력이 곧 나의 것임을 마음으로 깨닫고 믿는 것입니다. 대속의 신비와 연합의 원리, 의인으로의 신분 변화를 나눕니다.",
+    verses: communionVerses,
+  },
+  {
+    id: "prayer",
+    category: "실천",
+    title: "기도하는 방법",
+    promptKo: "기도는 하나님과의 24시간 대화입니다. 구하라·찾으라·두드리라, 먼저 그분의 왕국과 의를 구하라, 쉬지 말고 기도하라. 믿음이 선물이므로 믿어지지 않을 때는 믿음을 도와달라고 구하는 것까지 나눕니다.",
+    verses: prayerVerses,
+  },
+  {
+    id: "living-well",
+    category: "실천",
+    title: "잘 사는 방법",
+    promptKo: "하나님을 향한 두려움과 그분으로 인한 기쁨의 균형. 두려움으로 섬기고 떨며 즐거워하라. 성령 안에서 걸을 때 육신의 욕망을 이루지 않음. 하나님의 왕국은 의와 화평과 기쁨입니다.",
+    verses: livingWellVerses,
+  },
+  {
+    id: "bible-reading",
+    category: "성경 공부",
+    title: "구약·신약 개관 및 성경 읽는 법",
+    promptKo: "성경은 일차적으로 유대인을 위해 기록되었고, 구약은 그림자·신약은 참 형상입니다. 베드로는 할례자(유대인), 바울은 무할례자(이방인) 복음을 맡았고, 모든 창조와 제사·예언은 예수 그리스도 한 분을 가리킵니다.",
+    verses: bibleReadingVerses,
+  },
+  {
+    id: "day-of-lord",
+    category: "종말",
+    title: "주의 날 (The Day of the Lord)",
+    promptKo: "주 예수의 날(환란 전 휴거·심판석·혼인), 주의 날 1(환란 끝 지상 재림·민족 심판), 주의 날 2(백보좌 심판·우주 해체)의 시점과 대상 구분을 나눕니다.",
+    verses: dayOfLordVerses,
+  },
+  {
+    id: "why-few-heaven",
+    category: "구원과 심판",
+    title: "왜 아주 일부만 천국에 갈까?",
+    promptKo: "귀한 것은 희소해야 한다는 창조 원리. 다이아몬드처럼 시련의 고온 고압을 견딘 소수만 보배가 됨. 거짓 사역자 분별, 눈물로 씨 뿌리는 자의 기쁨, 성도의 죽음이 주 보시기에 귀함을 나눕니다.",
+    verses: whyFewHeavenVerses,
+  },
+  {
+    id: "faith-as-gift",
+    category: "믿음의 확신",
+    title: "선물로 받는 신비한 믿음",
+    promptKo: "인간의 의지로 믿으려는 노력과, 하나님이 선물로 주시는 예수 그리스도의 믿음을 구분합니다. 십자가 대속이 의심 없이 사실로 믿어지는 순간 영생을 얻고, 지성의 눈이 열립니다.",
+    verses: faithAsGiftVerses,
+  },
+  {
+    id: "gods-promise",
+    category: "영생과 복음",
+    title: "하나님의 약속",
+    promptKo: "우리는 의로우신 남편(예수님)과 한 몸이 되는 순간 남편의 신분을 따라 의인으로 인정받습니다. 대속의 완성, 부활 시 죄짓지 않는 몸으로의 변화, 믿음의 선물을 나눕니다.",
+    verses: godsPromiseVerses,
+  },
+  {
     id: "core-teachings",
     category: "예수님 말씀과 교훈",
     title: "예수님 말씀과 핵심 교훈 요약",
-    promptKo: "예수님이 행한 일을 믿지 않으면 죄값을 스스로 갚아야 함; 기록되지 않은 많은 기적을 행한 것은 나를 믿고 영생을 얻도록 하기 위함; 아버지가 나를 보낸 것 같이 나도 너희를 보내노니 성령을 받으라; 보혜사 성령이 오시면 이른 말을 생각나게 하고 모른 것은 알려주시리라; 성령을 따르는 자에게는 정죄함이 없음; 스스로 점검하라—성령 안에 있는지 악한 영을 따르는지; 하나님 뜻과 사람의 교훈을 분별하라; 율법의 행위로는 의롭게 될 자가 없고 율법은 죄를 알게 하신 목적; 하나님의 뜻을 행하는 것은 하나님이 보내신 자를 믿는 것; 이전 기록은 우리의 배움을 위함. 나세렛 예수는 누구신가, 지옥·죽음·하나님의 일·말씀 사모·바르게 나누어 공부하라 등 핵심 질문에 대한 말씀으로 대화할 수 있습니다.",
-    verses: selectionCriteriaVerses.slice(0, 8),
+    promptKo: "예수님이 행한 일을 믿지 않으면 죄값을 스스로 갚아야 함; 기록되지 않은 많은 기적을 행한 것은 나를 믿고 영생을 얻도록 하기 위함; 아버지가 나를 보낸 것 같이 나도 너희를 보내노니 성령을 받으라; 보혜사 성령이 오시면 이른 말을 생각나게 하고 모른 것은 알려주시리라; 성령을 따르는 자에게는 정죄함이 없음; 스스로 점검하라—성령 안에 있는지 악한 영을 따르는지; 하나님 뜻과 사람의 교훈을 분별하라; 율법의 행위로는 의롭게 될 자가 없고 율법은 죄를 알게 하신 목적; 하나님의 뜻을 행하는 것은 하나님이 보내신 자를 믿는 것; 이전 기록은 우리의 배움을 위함. 나세렛 예수는 누구신가, 지옥·죽음·하나님의 일·말씀 사모·바르게 나누어 공부하라 등 핵심 질문에 대한 말씀으로 대상·상황·지식 수준에 맞게 대화할 수 있습니다.",
+    verses: coreTeachingsVerses,
   },
 ];
 

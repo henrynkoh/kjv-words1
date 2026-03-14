@@ -52,10 +52,8 @@ export default function RootLayout({
             </div>
           </header>
 
-          <main className="flex-1">
-            <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-              {children}
-            </div>
+          <main className="flex-1 w-full min-h-0">
+            {children}
           </main>
 
           <footer className="border-t border-zinc-200 bg-white/80 backdrop-blur">

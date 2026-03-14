@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# unrelated local folders
+airbnb-colisting/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

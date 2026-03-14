@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { topics } from "@/data/topics";
 import {
   BookOpen,
@@ -10,9 +10,18 @@ import {
   Users,
   Copy,
   ChevronRight,
+  Menu,
 } from "lucide-react";
 
-type AudienceLevel = "nonBeliever" | "newBeliever" | "matureBeliever";
+type AudienceLevel =
+  | "nonBeliever"
+  | "newBeliever"
+  | "matureBeliever"
+  | "churchSchoolTeacher"
+  | "seminaryStudent"
+  | "theologian"
+  | "pastor"
+  | "otherReligiousLeader";
 type Situation =
   | "evangelism"
   | "doubt"
@@ -39,6 +48,10 @@ export default function Home() {
   const [situation, setSituation] = useState<Situation>("general");
   const [knowledgeLevel, setKnowledgeLevel] = useState<KnowledgeLevel>("medium");
   const [activeSection, setActiveSection] = useState<string>("overview");
+  const [copyFeedback, setCopyFeedback] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const mainScrollRef = useRef<HTMLDivElement>(null);
+  const [scrollRoot, setScrollRoot] = useState<HTMLDivElement | null>(null);
 
   const currentTopic = useMemo(
     () => topics.find((t) => t.id === selectedTopicId) ?? topics[0],
@@ -52,6 +65,11 @@ export default function Home() {
       nonBeliever: "복음과 구원을 잘 모르는 사람",
       newBeliever: "막 믿기 시작한 새신자",
       matureBeliever: "성경을 오래 공부한 성도",
+      churchSchoolTeacher: "교회학교교사",
+      seminaryStudent: "신학생",
+      theologian: "신학자",
+      pastor: "목회자",
+      otherReligiousLeader: "기타종교지도자",
     };
 
     const situationLabel: Record<Situation, string> = {
@@ -86,11 +104,13 @@ export default function Home() {
     ].join("\n");
   }, [currentTopic, audienceLevel, situation, knowledgeLevel]);
 
-  // Scroll spy: set active section based on scroll position
+  // Scroll spy: set active section based on scroll position (use main content as root when available)
   useEffect(() => {
+    const root = scrollRoot ?? mainScrollRef.current ?? null;
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
       Boolean,
     ) as HTMLElement[];
+    if (!els.length) return;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -100,82 +120,130 @@ export default function Home() {
             );
         });
       },
-      { rootMargin: "-15% 0px -75% 0px", threshold: 0 },
+      { root, rootMargin: "-10% 0px -75% 0px", threshold: 0 },
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [scrollRoot]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const copyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(generatedPrompt);
+      setCopyFeedback(true);
+      setTimeout(() => setCopyFeedback(false), 2000);
+    } catch {
+      // fallback: select and suggest Cmd+C
+      const ta = document.querySelector<HTMLTextAreaElement>("#generated-prompt");
+      ta?.select();
+    }
+  };
+
   return (
-    <div className="relative min-h-screen">
-      {/* Mobile: horizontal nav for section jump */}
-      <nav className="sticky top-0 z-40 flex gap-2 overflow-x-auto border-b border-zinc-200 bg-white/95 px-4 py-2 backdrop-blur-sm lg:hidden">
-        {SECTIONS.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => scrollTo(id)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
-              activeSection === id
-                ? "bg-violet-600 text-white"
-                : "bg-zinc-100 text-zinc-600 hover:bg-violet-100 hover:text-violet-700"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+    <div className="relative flex min-h-[calc(100vh-7rem)] w-full flex-col lg:flex-row lg:min-h-[calc(100vh-4rem)]">
+      {/* Mobile: menu button + horizontal nav */}
+      <div className="flex items-center gap-2 border-b border-zinc-200/80 bg-white/95 px-4 py-2 backdrop-blur-md lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen((o) => !o)}
+          className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700 transition hover:bg-violet-200"
+          aria-label="Toggle menu"
+        >
+          <Menu className="h-5 w-5" />
+        </button>
+        <nav className="flex flex-1 gap-2 overflow-x-auto py-1">
+          {SECTIONS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => {
+                scrollTo(id);
+                setMobileNavOpen(false);
+              }}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                activeSection === id
+                  ? "bg-violet-600 text-white shadow-md"
+                  : "bg-zinc-100 text-zinc-600 hover:bg-violet-100 hover:text-violet-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      </div>
 
-      <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-        {/* Left sidebar: scrollable nav (desktop) */}
-        <aside className="hidden lg:block">
-          <nav
-            className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-violet-200/60 bg-white/90 p-3 shadow-lg shadow-violet-500/5 backdrop-blur-sm"
-            aria-label="Page sections"
-          >
-            <div className="mb-3 px-2 text-[10px] font-bold uppercase tracking-widest text-violet-500">
+      {/* Mobile drawer: scrollable sidebar */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden
+        />
+      )}
+      <aside
+        className={`fixed left-0 top-0 z-50 h-full w-72 max-w-[85vw] shrink-0 transform overflow-y-auto border-r border-zinc-200 bg-white/98 shadow-xl transition-transform duration-300 ease-out lg:static lg:z-0 lg:block lg:h-auto lg:w-[280px] lg:max-w-none lg:transform-none lg:border-r-0 lg:border-r lg:border-zinc-200/80 lg:shadow-none ${
+          mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        }`}
+      >
+        <nav
+          className="sticky top-4 flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border-2 border-violet-200/80 bg-gradient-to-b from-white to-violet-50/40 p-3 shadow-lg shadow-violet-500/10 backdrop-blur-md lg:mx-3 lg:mt-4 lg:max-h-[calc(100vh-5rem)] lg:border-violet-300/60"
+          aria-label="Page sections"
+        >
+          <div className="mb-3 flex items-center gap-2 px-2">
+            <span className="h-1 w-1 rounded-full bg-violet-500" />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-violet-600">
               Navigate
-            </div>
-            <ul className="space-y-0.5">
-              {SECTIONS.map(({ id, label, labelEn, icon: Icon }) => (
-                <li key={id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(id)}
-                    className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-all ${
-                      activeSection === id
-                        ? "bg-violet-600 text-white shadow-md shadow-violet-600/30"
-                        : "text-zinc-600 hover:bg-violet-50 hover:text-violet-700"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>
-                      {label}
-                      <span className="ml-1 text-[10px] opacity-80">
-                        · {labelEn}
-                      </span>
+            </span>
+          </div>
+          <ul className="space-y-1">
+            {SECTIONS.map(({ id, label, labelEn, icon: Icon }) => (
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    scrollTo(id);
+                    setMobileNavOpen(false);
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-all duration-200 ${
+                    activeSection === id
+                      ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/30"
+                      : "text-zinc-600 hover:bg-violet-100/80 hover:text-violet-800"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="flex flex-col items-start">
+                    <span>{label}</span>
+                    <span className={`text-[10px] ${activeSection === id ? "text-white/90" : "text-zinc-500"}`}>
+                      {labelEn}
                     </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
 
-        {/* Main content: all sections in one scrollable column */}
-        <div className="space-y-16 pb-24">
+      {/* Main content: scrollable column with all sections */}
+      <div
+        ref={(el) => {
+          mainScrollRef.current = el;
+          if (el && !scrollRoot) setScrollRoot(el);
+        }}
+        className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden scroll-smooth px-4 py-6 lg:px-8 lg:py-8"
+      >
+        <div className="mx-auto max-w-5xl space-y-16 pb-32">
           {/* Hero / Overview */}
           <section
             id="overview"
-            className="scroll-mt-24 rounded-3xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-8 shadow-xl shadow-emerald-500/10 md:p-10"
+            className="scroll-mt-24 rounded-3xl border-2 border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 p-8 shadow-xl shadow-emerald-500/10 md:p-10"
           >
             <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl space-y-4">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 shadow-sm">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 shadow-sm ring-1 ring-emerald-200/60">
                   <Sparkles className="h-3.5 w-3.5" />
                   KJV · 흠정역 · AI Prompt
                 </p>
@@ -191,11 +259,11 @@ export default function Home() {
                   줍니다.
                 </p>
                 <p className="text-sm text-zinc-500">
-                  왼쪽 메뉴로 섹션을 이동하고, 아래에서 기능과 실시간 도구를
+                  <strong className="text-zinc-700">왼쪽 사이드바</strong>에서 섹션을 눌러 이동하고, 아래에서 기능과 실시간 도구를
                   한눈에 경험해 보세요.
                 </p>
               </div>
-              <div className="flex w-full flex-col gap-3 rounded-2xl bg-white/95 p-4 shadow-lg md:max-w-sm">
+              <div className="flex w-full flex-col gap-3 rounded-2xl bg-white/95 p-4 shadow-lg ring-1 ring-emerald-100 md:max-w-sm">
                 <div className="flex items-center gap-2 font-semibold text-zinc-900">
                   <ChevronRight className="h-5 w-5 text-emerald-600" />
                   빠른 시작
@@ -223,7 +291,7 @@ export default function Home() {
               주제별 말씀 정리와 대상·상황에 맞는 AI 프롬프트 생성.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-amber-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+              <div className="rounded-2xl border-2 border-amber-200/80 bg-white p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-2 hover:ring-amber-300/50">
                 <div className="mb-2 inline-flex rounded-lg bg-amber-100 p-2">
                   <BookOpen className="h-5 w-5 text-amber-700" />
                 </div>
@@ -231,11 +299,12 @@ export default function Home() {
                   Topic-based Study
                 </div>
                 <p className="mt-2 text-sm text-amber-900/80">
-                  생명과 선택, 좁은 문, 영생과 믿음, 교회는 건물이 아님 등 15개
-                  주제로 말씀을 정리합니다.
+                  생명과 선택, 좁은 문, 영생과 믿음, 교회는 건물이 아님, 선악과,
+                  성찬식, 기도, 주의 날, 하나님의 약속 등 주제별로 말씀을
+                  정리합니다.
                 </p>
               </div>
-              <div className="rounded-2xl border border-violet-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+              <div className="rounded-2xl border-2 border-violet-200/80 bg-white p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-2 hover:ring-violet-300/50">
                 <div className="mb-2 inline-flex rounded-lg bg-violet-100 p-2">
                   <Layers className="h-5 w-5 text-violet-700" />
                 </div>
@@ -247,7 +316,7 @@ export default function Home() {
                   비교할 수 있습니다.
                 </p>
               </div>
-              <div className="rounded-2xl border border-cyan-200/80 bg-white p-5 shadow-md transition hover:shadow-lg">
+              <div className="rounded-2xl border-2 border-cyan-200/80 bg-white p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-2 hover:ring-cyan-300/50">
                 <div className="mb-2 inline-flex rounded-lg bg-cyan-100 p-2">
                   <Users className="h-5 w-5 text-cyan-700" />
                 </div>
@@ -275,7 +344,7 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {[
-                "15개 주제",
+                "주제별 말씀 (25+ 주제)",
                 "KJV + 흠정역",
                 "대상 선택 (불신자/새신자/성도)",
                 "상황 선택 (전도·의심·고난·제자훈련·일반)",
@@ -354,6 +423,11 @@ export default function Home() {
                         <option value="nonBeliever">불신자</option>
                         <option value="newBeliever">새신자</option>
                         <option value="matureBeliever">성숙한 성도</option>
+                        <option value="churchSchoolTeacher">교회학교교사</option>
+                        <option value="seminaryStudent">신학생</option>
+                        <option value="theologian">신학자</option>
+                        <option value="pastor">목회자</option>
+                        <option value="otherReligiousLeader">기타종교지도자</option>
                       </select>
                     </div>
                     <div className="space-y-1">
@@ -428,13 +502,28 @@ export default function Home() {
                   </div>
 
                   <div className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
-                    <h3 className="text-sm font-semibold text-zinc-900">
-                      AI 프롬프트 제안
-                    </h3>
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-semibold text-zinc-900">
+                        AI 프롬프트 제안
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={copyPrompt}
+                        className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                          copyFeedback
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-violet-100 text-violet-800 hover:bg-violet-200"
+                        }`}
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        {copyFeedback ? "복사됨" : "복사"}
+                      </button>
+                    </div>
                     <p className="mt-1 text-xs text-zinc-500">
                       복사 후 ChatGPT·Claude 등에 붙여넣으세요.
                     </p>
                     <textarea
+                      id="generated-prompt"
                       className="mt-3 min-h-[240px] flex-1 resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-900 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
                       value={generatedPrompt}
                       readOnly
@@ -457,7 +546,7 @@ export default function Home() {
               토픽 미리보기 · Topics
             </h2>
             <p className="mt-2 text-sm text-zinc-600">
-              포함된 15개 주제. 카드 클릭 시 위 실시간 도구에서 해당 주제가
+              포함된 주제들. 카드 클릭 시 위 실시간 도구에서 해당 주제가
               선택됩니다.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -519,16 +608,16 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Bottom-right: GitHub link */}
+      {/* Bottom-right: GitHub link — easy navigation */}
       <a
         href="https://github.com/henrynkoh/kjv-words-1"
         target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white shadow-xl ring-2 ring-white/10 transition hover:bg-zinc-700 hover:shadow-2xl"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-[100] flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-zinc-900/25 ring-2 ring-white/20 transition-all duration-200 hover:scale-105 hover:bg-zinc-800 hover:shadow-2xl hover:ring-violet-400/40 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2"
         aria-label="View on GitHub"
       >
         <Github className="h-5 w-5" />
-        View on GitHub
+        <span>View on GitHub</span>
       </a>
     </div>
   );
