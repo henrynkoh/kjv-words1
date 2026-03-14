@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { BookOpen, BookMarked } from "lucide-react";
+import { BookOpen, BookMarked, CalendarDays, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import "./globals.css";
 
@@ -49,6 +49,21 @@ export default function RootLayout({
                   </span>
                 </div>
               </Link>
+              <div className="flex items-center gap-2">
+              <Link
+                href="/words-of-truth"
+                className="flex items-center gap-2 rounded-full bg-amber-100 px-3 py-2 text-sm font-medium text-amber-800 transition hover:bg-amber-200 sm:px-4"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span className="hidden sm:inline">Words of Truth</span>
+              </Link>
+              <Link
+                href="/timelines"
+                className="flex items-center gap-2 rounded-full bg-zinc-100 px-3 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-200 sm:px-4"
+              >
+                <CalendarDays className="h-4 w-4" />
+                <span className="hidden sm:inline">Timelines</span>
+              </Link>
               <Link
                 href="/curriculum"
                 className="flex items-center gap-2 rounded-full bg-violet-100 px-4 py-2 text-sm font-medium text-violet-800 transition hover:bg-violet-200"
@@ -57,6 +72,7 @@ export default function RootLayout({
                 <span className="hidden sm:inline">4-Week Curriculum</span>
                 <span className="sm:hidden">Curriculum</span>
               </Link>
+            </div>
             </div>
           </header>
 

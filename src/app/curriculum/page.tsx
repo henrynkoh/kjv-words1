@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { curriculumWeeks } from "@/data/curriculum-law-grace";
 import { introAnnouncement, tableOfContents } from "@/data/curriculum-program";
-import { BookOpen, FileText, HelpCircle, Megaphone, ClipboardList } from "lucide-react";
+import { BookOpen, FileText, HelpCircle, Megaphone, ClipboardList, CalendarDays } from "lucide-react";
 
 export const metadata = {
   title: "4-Week Curriculum | Law vs Grace · Rightly Dividing the Word",
@@ -89,6 +89,13 @@ export default function CurriculumPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-4">
+        <Link
+          href="/timelines"
+          className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200"
+        >
+          <CalendarDays className="h-4 w-4" />
+          Study Timelines
+        </Link>
         <Link
           href="/curriculum/quizzes"
           className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-200"

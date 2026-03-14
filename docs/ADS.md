@@ -5,17 +5,17 @@
 - **Part 1** — Main app (topic-based verses + AI prompts).
 - **Part 2** — 4-Week Curriculum (Law vs Grace · Seattle meetup).
 
-| Platform | Part 1 | Part 2 (Curriculum) |
-|----------|--------|----------------------|
-| [Facebook](#facebook) | Headline + primary text (KO/EN) | Curriculum block |
-| [Instagram](#instagram) | Caption (KO/EN) + hashtags | Curriculum block |
-| [Threads](#threads) | Post (KO/EN) | Curriculum block |
-| [Blogger](#blogger) | Title + body | Curriculum block |
-| [Naver Blog](#naver-blog-네이버-블로그) | 제목 + 본문 | Curriculum block |
-| [Tistory](#tistory-티스토리) | 제목 + 본문 | Curriculum block |
-| [WordPress](#wordpress) | Title + body | Curriculum block |
-| [Newsletter](#newsletter) | Subject + body (KO/EN) | Curriculum block |
-| [Email](#email) | Subject + body (KO/EN) | Curriculum block |
+| Platform | Part 1 (Main app) | Part 2 (Curriculum) | Part 3 (Words of Truth) |
+|----------|-------------------|----------------------|--------------------------|
+| [Facebook](#facebook) | Headline + primary text (KO/EN) | Curriculum block | [Words of Truth block](#part-3--words-of-truth-24-qa) |
+| [Instagram](#instagram) | Caption (KO/EN) + hashtags | Curriculum block | Words of Truth block |
+| [Threads](#threads) | Post (KO/EN) | Curriculum block | Words of Truth block |
+| [Blogger](#blogger) | Title + body | Curriculum block | Words of Truth block |
+| [Naver Blog](#naver-blog-네이버-블로그) | 제목 + 본문 | Curriculum block | Words of Truth block |
+| [Tistory](#tistory-티스토리) | 제목 + 본문 | Curriculum block | Words of Truth block |
+| [WordPress](#wordpress) | Title + body | Curriculum block | Words of Truth block |
+| [Newsletter](#newsletter) | Subject + body (KO/EN) | Curriculum block | Words of Truth block |
+| [Email](#email) | Subject + body (KO/EN) | Curriculum block | Words of Truth block |
 
 ---
 
@@ -29,11 +29,11 @@
 말씀을 바르게 나누는 도구 — KJV Words of Truth
 
 **Primary text (Korean, ~500자 이하 권장):**  
-KJV와 흠정역 구절을 29개 이상 주제로 정리하고, 대상·상황·성경 지식 수준에 맞는 AI 프롬프트를 자동 생성합니다. 한 번 클릭으로 복사해 ChatGPT·Claude에 붙여넣으면 됩니다. 전도, 설교, 성경공부, 상담에 바로 활용하세요.  
+KJV와 흠정역 구절을 29개 이상 주제로 정리하고, **24개 Words of Truth Q&A**(성경 영감, 하나님의 속성, 믿음, 구원, 기도, 구원 확신 등)와 대상·상황·성경 지식 수준에 맞는 AI 프롬프트를 자동 생성합니다. 한 번 클릭으로 복사해 ChatGPT·Claude에 붙여넣으면 됩니다. 전도, 설교, 성경공부, 상담에 바로 활용하세요.  
 👉 [Your URL]
 
 **Primary text (English):**  
-Organize KJV + Korean KJV verses by 29+ topics and get ready-made AI prompts for your audience, situation, and Bible knowledge level. One-click copy, then paste into ChatGPT or Claude. Use it for evangelism, preaching, Bible study, and counseling.  
+Organize KJV + Korean KJV verses by 29+ topics and **24 Words of Truth Q&A** (Bible inspiration, God’s attributes, faith, salvation, prayer, assurance, etc.) with ready-made AI prompts for your audience, situation, and Bible knowledge level. One-click copy, then paste into ChatGPT or Claude. Use it for evangelism, preaching, Bible study, and counseling.  
 👉 [Your URL]
 
 **CTA button:** Learn More / 사용하기
@@ -155,6 +155,63 @@ One-click copy, then paste into ChatGPT or Claude and ask it to explain or apply
 👉 [Your URL]  
 Best,  
 [Your name]
+
+---
+
+# Part 3 — Words of Truth (24 Q&A)
+
+*Use for promoting the 24 KJV Bible Q&A topics. Replace [Your URL] with e.g. `https://yoursite.com/words-of-truth`.*
+
+## Facebook (Words of Truth)
+
+**Headline (optional):** 24개 KJV Q&A — Words of Truth, 대상·상황에 맞게 말씀의 진리 나누기  
+**Primary text (Korean):** 성경이 영감인 이유, 하나님의 속성, 믿음, 구원, 기도, 구원 확신 등 **24개 Q&A**를 KJV 구절과 해설로 읽고, 대상·상황·지식 수준 선택 시 AI 프롬프트 자동 생성. 복사 후 ChatGPT·Claude에 붙여넣어 전도·설교·상담에 활용. 👉 [Your URL]/words-of-truth  
+**Primary text (English):** 24 KJV Q&A topics. Read the teaching, pick audience and situation, get an AI prompt. Copy, paste into ChatGPT or Claude. 👉 [Your URL]/words-of-truth  
+**CTA:** Learn More / Words of Truth
+
+## Instagram (Words of Truth)
+
+**Caption (KO):** 📖 Words of Truth — 24개 KJV Q&A. 본문 읽고 대상·상황 고르면 AI 프롬프트 자동 생성 → 복사 → ChatGPT·Claude. 🔗 [Your URL]/words-of-truth #KJV #WordsOfTruth #성경공부 #전도 #말씀 #바르게나누어  
+**Caption (EN):** 📖 Words of Truth — 24 KJV Q&A. Choose audience & situation, get AI prompt. Copy, paste. 🔗 [Your URL]/words-of-truth #KJV #WordsOfTruth #BibleStudy #RightlyDividing
+
+## Threads (Words of Truth)
+
+**Post (KO):** Words of Truth — 24개 KJV Q&A. 전문 교재 본문 + 대상·상황 선택 시 AI 프롬프트 자동 생성. 복사 → ChatGPT·Claude. 👉 [Your URL]/words-of-truth  
+**Post (EN):** Words of Truth: 24 KJV Q&A. Full teaching + audience/situation → AI prompt. Copy, paste. 👉 [Your URL]/words-of-truth
+
+## Blogger (Words of Truth)
+
+**Title:** Words of Truth — 24개 KJV Q&A, 대상·상황에 맞는 AI 프롬프트  
+**Body:** 24개 Q&A(성경 영감, 하나님의 속성, 믿음, 구원, 기도, 구원 확신 등)를 KJV 구절과 해설로 제공. 대상·상황·지식 수준 선택 시 AI 프롬프트 생성, 복사 후 ChatGPT·Claude에 붙여넣기. 👉 [Your URL]/words-of-truth
+
+## Naver Blog (Words of Truth)
+
+**제목:** Words of Truth — 24개 KJV Q&A, 말씀의 진리를 대상에 맞게 나누는 도구  
+**본문:** 24개 KJV Q&A를 전문 교재 형식으로 읽고, 대상·상황·지식 수준 선택 시 AI 프롬프트 자동 생성. 복사 후 ChatGPT·Claude에 붙여넣어 활용. 👉 [Your URL]/words-of-truth #KJV #WordsOfTruth #성경공부 #전도
+
+## Tistory (Words of Truth)
+
+**제목:** Words of Truth — 24개 KJV Q&A, 대상·상황에 맞는 말씀 프롬프트  
+**본문:** 24개 Q&A를 KJV 구절과 해설로 제공. 대상·상황·지식 수준 선택 시 AI 프롬프트 자동 생성. 복사 후 ChatGPT·Claude. 👉 [Your URL]/words-of-truth
+
+## WordPress (Words of Truth)
+
+**Title:** Words of Truth — 24 KJV Bible Q&A with AI Prompts for Your Audience  
+**Body:** 24 KJV Q&A topics in full teaching format. Choose audience, situation, and Bible knowledge level to generate an AI prompt. One-click copy, paste into ChatGPT or Claude. 👉 [Your URL]/words-of-truth
+
+## Newsletter (Words of Truth)
+
+**Subject (KO):** Words of Truth — 24개 KJV Q&A, 말씀의 진리를 대상에 맞게  
+**Subject (EN):** Words of Truth — 24 KJV Q&A for Your Audience & Situation  
+**Body (KO):** 24개 KJV Q&A를 전문 교재로 읽고, 대상·상황·지식 수준에 맞는 AI 프롬프트 생성. 복사 후 ChatGPT·Claude 활용. [CTA: Words of Truth 보기 → [Your URL]/words-of-truth]  
+**Body (EN):** 24 KJV Q&A with full teaching text. Select audience, situation, knowledge level for AI prompt. [CTA: View Words of Truth → [Your URL]/words-of-truth]
+
+## Email (Words of Truth)
+
+**Subject (KO):** Words of Truth — 24개 KJV Q&A, 대상·상황에 맞는 말씀 프롬프트  
+**Body (KO):** 24개 KJV Q&A를 전문 교재 형식으로 제공. 대상·상황·지식 수준 선택 시 AI 프롬프트 자동 생성. 복사 후 ChatGPT·Claude에 붙여넣어 말씀의 진리를 대상에 맞게 나누세요. 👉 [Your URL]/words-of-truth  
+**Subject (EN):** Words of Truth — 24 KJV Q&A with AI Prompts for Your Audience  
+**Body (EN):** 24 KJV Q&A in full teaching format. Choose audience, situation, knowledge level for AI prompt. Copy, paste into ChatGPT or Claude. 👉 [Your URL]/words-of-truth
 
 ---
 

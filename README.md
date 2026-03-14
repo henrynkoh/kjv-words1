@@ -29,6 +29,8 @@
 | 🎯 | [Overview](#-overview--개요) |
 | ✨ | [Features](#-features--기능) |
 | 📘 | [4-Week Curriculum](#-4-week-curriculum--4주-커리큘럼) |
+| 💬 | [Words of Truth](#-words-of-truth--24-qa) |
+| 📅 | [Study Timelines](#-study-timelines) |
 | 📂 | [Topics](#-topics--주제) |
 | ⚙️ | [Functions](#-functions--주요-기능) |
 | 🚀 | [How to Use](#-how-to-use--사용-방법) |
@@ -43,8 +45,9 @@
 
 **One place for KJV + 흠정역**
 
-- 29+ topics · AI prompts by audience & situation  
+- 29+ topic-based verses · **24 Words of Truth Q&A** · AI prompts by audience & situation  
 - 4-week Law vs Grace curriculum · 40 verses · quizzes  
+- Study Timelines (Acts, Tribulation, OT, Church Age)  
 - Copy once → paste into ChatGPT or Claude  
 - No API key · runs in the browser  
 
@@ -87,12 +90,42 @@ KJV(킹제임스 성경)와 **흠정역** 구절을 **주제별**로 정리하�
 | Feature | 설명 |
 |--------|------|
 | 📚 **Topic-based study** | 29개 이상 주제 (생명과 선택, 좁은 문, 거짓 사역자 분별, 영생과 믿음, 박해와 성도, 동과 서, 교회는 건물이 아님, 선택의 기준, 성경 해석, 비극, 진리의 기둥, 멜기세덱, 선악과, 하나님의 아들들, 성찬식, 기도, 잘 사는 방법, 구약·신약 개관, 주의 날, 왜 소수만 천국, 선물로 받는 믿음, 하나님의 약속, 예수님 말씀·한글 요약·대화 질문, King James Only, 마태 24장, 마가 13장, 일곱 신비) |
+| 💬 **Words of Truth** | 24개 Q&A (성경 영감, 하나님의 속성, 창조 목적, 불신자와 원수, 믿음, 주 그리스도, 선악과, 그리스도의 대속, 구원의 유일한 길, 구약 시대 구원, 사탄의 속성, 세 가지 시험, 두 종류의 죽음, 사후, 심판·상급, 지옥의 한 이유, 영원한 천국과 땅, 기도 방법, 구원 확신, 성경 이해의 열쇠 등) — 대상·상황·지식 수준에 맞는 AI 프롬프트 생성 |
 | 🌐 **KJV + 흠정역** | 각 구절을 영어 KJV와 한글 흠정역으로 동시 표기 |
 | 👥 **Audience / Situation / Knowledge** | 불신자·새신자·성도·교사·신학생·목회자 \| 전도·의심·고난·제자훈련·일반 \| 성경 지식 낮음·중간·높음 |
 | 📋 **AI prompt auto-generate** | 선택에 따라 프롬프트 문단 자동 생성 → **복사 버튼 한 번**으로 클립보드 |
 | 💬 **예수님 말씀·핵심 교훈** | 65개 한글 요약 문장 + 17개 대화·전도 질문 (해당 주제 선택 시 프롬프트에 자동 반영) |
 | 🔒 **No API key** | 프롬프트만 생성; 실제 대화는 사용 중인 AI 서비스(ChatGPT, Claude 등)에서 진행 |
 | 📘 **4-Week Curriculum** | Law vs Grace · 율법 vs 은혜 4주 프로그램 (40구절, KJV+흠정역, 퀴즈·프로그램 소개·홍보문) |
+| 📅 **Study Timelines** | Acts, Tribulation, Old Testament, Biblical (Church Age) — KJV references |
+
+---
+
+## 💬 Words of Truth · 24 Q&A
+
+**경로:** 메뉴 **Words of Truth** 또는 **`/words-of-truth`**
+
+KJV 성경 교재 형식의 **24개 Q&A 주제**입니다. “성경이 영감인 이유”, “하나님의 속성”, “왜 우리를 창조하셨는가”, “믿음이란 무엇인가”, “주 예수 그리스도는 누구인가”, “왜 구원은 믿음뿐인가”, “구원받은 자와 심판”, “기도는 어떻게”, “내가 진짜 구원받았는지 어떻게 아는가”, “성경 이해의 열쇠” 등 **대상·상황·성경 지식 수준**에 맞게 나눌 수 있도록 각 주제마다 전문 교재 본문과 **AI 프롬프트 생성 도구**가 있습니다. 형식·스타일 참고: [kjv-faith-ai](https://github.com/henrynkoh/kjv-faith-ai).
+
+| 항목 | 내용 |
+|------|------|
+| **24 Topics** | Bible & Inspiration, God, Salvation, Faith, Christ, Creation & Fall, Prayer, Assurance, Bible Study, Judgment, Eternity, Spiritual Warfare 등 |
+| **Per-topic page** | 전문 교재 본문(KJV 구절 + 해설) + 대상/상황/지식 수준 선택 → 프롬프트 복사 → AI에 붙여넣기 |
+
+---
+
+## 📅 Study Timelines
+
+**경로:** 메뉴 **Timelines** 또는 **`/timelines`**
+
+Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타임라인, 교회 시대 관점의 성경 타임라인을 한 페이지에서 볼 수 있습니다. 날짜·사건·성경 구절 참조 포함.
+
+| 타임라인 | 내용 |
+|---------|------|
+| **Acts** | Ascension, Pentecost, Stephen, Saul's conversion, Paul in desert, Antioch, Jerusalem Council, Mars Hill, Caesarea, Rome, martyrdom (29 AD ~ 67 AD) |
+| **Tribulation** | Rapture, 144,000 sealed, 2 witnesses, 7 Seals/Trumpets/Vials, mid-point, Armageddon, Second Coming, remnant to Petra |
+| **OT Timeline** | Adam, Flood, Babel, Abraham, Moses–Law, David, Babylon, Cross, Ascension, Tribulation, 2nd Coming, 1000 yr Kingdom, Eternity |
+| **Biblical / Church Age** | 동일 흐름 + Church Age, Paul's mysteries, Grace, Rapture (I Thess 4:13-18), Gal 4:4-5 인용 |
 
 ---
 
@@ -249,7 +282,7 @@ npm run dev
 | [docs/QUICKSTARTER.md](docs/QUICKSTARTER.md) | 5단계 빠른 시작 |
 | [docs/MANUAL.md](docs/MANUAL.md) | 전체 사용 설명서 |
 | [docs/TUTORIAL.md](docs/TUTORIAL.md) | 단계별 튜토리얼 |
-| [docs/ADS.md](docs/ADS.md) | 광고/홍보용 문구 (Facebook, Instagram, Threads, Blogger, Naver Blog, Tistory, WordPress, Newsletter, Email) |
+| [docs/ADS.md](docs/ADS.md) | 광고/홍보용 문구 (Facebook, Instagram, Threads, Blogger, Naver Blog, Tistory, WordPress, Newsletter, Email — 메인 앱, 4주 커리큘럼, Words of Truth) |
 
 ---
 
@@ -258,9 +291,14 @@ npm run dev
 ```
 src/
 ├── app/
-│   ├── layout.tsx           # 앱 껍데기 (header/footer, Curriculum 링크)
+│   ├── layout.tsx           # 앱 껍데기 (header: Words of Truth, Timelines, Curriculum)
 │   ├── page.tsx             # 주제 선택, 대상/상황 설정, 프롬프트 생성 UI
 │   ├── globals.css
+│   ├── timelines/           # Study Timelines (Acts, Tribulation, OT, Biblical)
+│   │   └── page.tsx
+│   ├── words-of-truth/      # 24 Q&A (Words of Truth)
+│   │   ├── page.tsx         # 목록
+│   │   └── [id]/page.tsx    # 주제별 본문 + 프롬프트 도구
 │   └── curriculum/          # 4주 커리큘럼 (Law vs Grace)
 │       ├── page.tsx         # TOC, 소개, 주차별 링크
 │       ├── week/[n]/page.tsx   # Week 1–4 (40구절, 핵심문장, 논의점)
@@ -275,6 +313,8 @@ src/
 │   ├── curriculum-quizzes.ts     # 4세트 퀴즈 + 정답
 │   ├── curriculum-program.ts    # 목적·배경·방법론·TOC
 │   ├── curriculum-promo.ts      # SNS/이메일/블로거 문구, 리소스 목록
+│   ├── words-of-truth.ts        # 24 Words of Truth Q&A (id, question, category, content)
+│   ├── timelines.ts             # Acts, Tribulation, OT, Biblical timeline data
 │   ├── core-teachings-sayings.ts
 │   └── verses-*.ts
 ```

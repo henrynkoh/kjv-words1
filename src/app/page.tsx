@@ -13,6 +13,9 @@ import {
   ChevronRight,
   Menu,
   BookMarked,
+  MessageCircle,
+  CalendarDays,
+  Zap,
 } from "lucide-react";
 
 type AudienceLevel =
@@ -35,7 +38,10 @@ type KnowledgeLevel = "low" | "medium" | "high";
 const SECTIONS = [
   { id: "overview", label: "개요", labelEn: "Overview", icon: BookOpen },
   { id: "features", label: "기능", labelEn: "Features", icon: Sparkles },
-  { id: "functions", label: "주요 기능", labelEn: "Functions", icon: Layers },
+  { id: "words-of-truth", label: "Words of Truth", labelEn: "24 Q&A", icon: MessageCircle },
+  { id: "curriculum", label: "4주 커리큘럼", labelEn: "Curriculum", icon: BookMarked },
+  { id: "timelines", label: "타임라인", labelEn: "Timelines", icon: CalendarDays },
+  { id: "functions", label: "주요 기능", labelEn: "Functions", icon: Zap },
   { id: "tool", label: "실시간 도구", labelEn: "Live Tool", icon: Copy },
   { id: "topics", label: "토픽 미리보기", labelEn: "Topics", icon: Layers },
   { id: "how-to-use", label: "사용법", labelEn: "How To Use", icon: ChevronRight },
@@ -208,16 +214,16 @@ export default function Home() {
         }`}
       >
         <nav
-          className="sticky top-4 flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border-2 border-violet-200/80 bg-gradient-to-b from-white to-violet-50/40 p-3 shadow-lg shadow-violet-500/10 backdrop-blur-md lg:mx-3 lg:mt-4 lg:max-h-[calc(100vh-5rem)] lg:border-violet-300/60"
+          className="sticky top-4 flex max-h-[calc(100vh-2rem)] flex-col overflow-y-auto rounded-2xl border-2 border-violet-200/80 bg-gradient-to-b from-white to-violet-50/40 p-3 pb-4 shadow-lg shadow-violet-500/10 backdrop-blur-md lg:mx-3 lg:mt-4 lg:max-h-[calc(100vh-5rem)] lg:border-violet-300/60"
           aria-label="Page sections"
         >
-          <div className="mb-3 flex items-center gap-2 px-2">
+          <div className="mb-3 flex shrink-0 items-center gap-2 px-2">
             <span className="h-1 w-1 rounded-full bg-violet-500" />
             <span className="text-[10px] font-bold uppercase tracking-widest text-violet-600">
               Navigate
             </span>
           </div>
-          <ul className="space-y-1">
+          <ul className="min-h-0 flex-1 space-y-1 pb-1">
             {SECTIONS.map(({ id, label, labelEn, icon: Icon }) => (
               <li key={id}>
                 <button
@@ -357,12 +363,79 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Words of Truth — 24 Q&A */}
+          <section
+            id="words-of-truth"
+            className="scroll-mt-24 rounded-3xl border-2 border-amber-200/80 bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50/80 p-8 shadow-xl shadow-amber-500/15 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <MessageCircle className="h-6 w-6 text-amber-600" />
+              Words of Truth · 24 Q&A
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              KJV 성경 교재 형식의 24개 Q&A — 성경 영감, 하나님의 속성, 믿음, 구원, 기도, 구원 확신 등. 대상·상황·지식 수준에 맞는 AI 프롬프트 생성.
+            </p>
+            <Link
+              href="/words-of-truth"
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl border-2 border-amber-300/80 bg-white px-5 py-3 text-sm font-semibold text-amber-800 shadow-lg transition-all hover:scale-[1.02] hover:border-amber-400 hover:bg-amber-50 hover:shadow-xl"
+            >
+              <MessageCircle className="h-5 w-5" />
+              24개 주제 보기
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+          </section>
+
+          {/* 4-Week Curriculum */}
+          <section
+            id="curriculum"
+            className="scroll-mt-24 rounded-3xl border-2 border-violet-200/80 bg-gradient-to-br from-violet-50 via-purple-50/60 to-fuchsia-50/80 p-8 shadow-xl shadow-violet-500/15 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <BookMarked className="h-6 w-6 text-violet-600" />
+              4-Week Curriculum · Law vs Grace
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              율법과 은혜, 왕국 복음과 은혜 복음, 바울의 13서신을 바르게 나누는 4주 KJV 성경공부. 40구절(KJV+흠정역), 4세트 퀴즈, 프로그램 소개·홍보문.
+            </p>
+            <Link
+              href="/curriculum"
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl border-2 border-violet-300/80 bg-white px-5 py-3 text-sm font-semibold text-violet-800 shadow-lg transition-all hover:scale-[1.02] hover:border-violet-400 hover:bg-violet-50 hover:shadow-xl"
+            >
+              <BookMarked className="h-5 w-5" />
+              커리큘럼 보기
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+          </section>
+
+          {/* Timelines */}
+          <section
+            id="timelines"
+            className="scroll-mt-24 rounded-3xl border-2 border-sky-200/80 bg-gradient-to-br from-sky-50 via-cyan-50/60 to-teal-50/80 p-8 shadow-xl shadow-sky-500/15 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <CalendarDays className="h-6 w-6 text-sky-600" />
+              Study Timelines
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              Acts, Tribulation, Old Testament, Biblical (Church Age) — 날짜·사건·성경 구절 참조가 포함된 타임라인.
+            </p>
+            <Link
+              href="/timelines"
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl border-2 border-sky-300/80 bg-white px-5 py-3 text-sm font-semibold text-sky-800 shadow-lg transition-all hover:scale-[1.02] hover:border-sky-400 hover:bg-sky-50 hover:shadow-xl"
+            >
+              <CalendarDays className="h-5 w-5" />
+              타임라인 보기
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+          </section>
+
           {/* Functions (visual summary) */}
           <section
             id="functions"
-            className="scroll-mt-24 rounded-3xl border border-rose-200/60 bg-gradient-to-br from-rose-50/80 to-pink-50/80 p-8 shadow-xl shadow-rose-500/10 md:p-10"
+            className="scroll-mt-24 rounded-3xl border-2 border-rose-200/80 bg-gradient-to-br from-rose-50/80 to-pink-50/80 p-8 shadow-xl shadow-rose-500/10 md:p-10"
           >
-            <h2 className="text-xl font-bold tracking-tight text-zinc-900">
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <Zap className="h-6 w-6 text-rose-600" />
               주요 기능 · Functions
             </h2>
             <p className="mt-2 text-sm text-zinc-600">
@@ -677,6 +750,7 @@ export default function Home() {
         href="https://github.com/henrynkoh/kjv-words-1"
         target="_blank"
         rel="noopener noreferrer"
+        title="Open repository on GitHub (easy navigation)"
         className="fixed bottom-6 right-6 z-[100] flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-zinc-900/25 ring-2 ring-white/20 transition-all duration-200 hover:scale-105 hover:bg-zinc-800 hover:shadow-2xl hover:ring-violet-400/40 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2"
         aria-label="View on GitHub"
       >
