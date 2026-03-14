@@ -16,6 +16,14 @@ import { faithAsGiftVerses } from "./verses-faith-as-gift";
 import { godsPromiseVerses } from "./verses-gods-promise";
 import { sonsOfGodVerses } from "./verses-sons-of-god";
 import { coreTeachingsVerses } from "./verses-core-teachings";
+import {
+  coreTeachingsSayings,
+  coreTeachingsDiscussionQuestions,
+} from "./core-teachings-sayings";
+import { kjvOnlyVerses } from "./verses-kjv-only";
+import { matthew24Verses } from "./verses-matthew-24";
+import { mark13Verses } from "./verses-mark-13";
+import { sevenMysteriesVerses } from "./verses-seven-mysteries";
 import type { Topic, Verse } from "./types";
 
 export type { Topic, Verse } from "./types";
@@ -391,6 +399,40 @@ export const topics: Topic[] = [
     title: "예수님 말씀과 핵심 교훈 요약",
     promptKo: "예수님이 행한 일을 믿지 않으면 죄값을 스스로 갚아야 함; 기록되지 않은 많은 기적을 행한 것은 나를 믿고 영생을 얻도록 하기 위함; 아버지가 나를 보낸 것 같이 나도 너희를 보내노니 성령을 받으라; 보혜사 성령이 오시면 이른 말을 생각나게 하고 모른 것은 알려주시리라; 성령을 따르는 자에게는 정죄함이 없음; 스스로 점검하라—성령 안에 있는지 악한 영을 따르는지; 하나님 뜻과 사람의 교훈을 분별하라; 율법의 행위로는 의롭게 될 자가 없고 율법은 죄를 알게 하신 목적; 하나님의 뜻을 행하는 것은 하나님이 보내신 자를 믿는 것; 이전 기록은 우리의 배움을 위함. 나세렛 예수는 누구신가, 지옥·죽음·하나님의 일·말씀 사모·바르게 나누어 공부하라 등 핵심 질문에 대한 말씀으로 대상·상황·지식 수준에 맞게 대화할 수 있습니다.",
     verses: coreTeachingsVerses,
+    sayings: coreTeachingsSayings,
+    discussionQuestions: coreTeachingsDiscussionQuestions,
+  },
+  {
+    id: "kjv-only",
+    category: "성경과 보존",
+    title: "King James Only – 보존된 말씀",
+    promptKo:
+      "KJV가 보존된 하나님의 말씀으로 믿는 입장을 나눕니다. 두 계열(비잔틴/Received Text vs 알렉산드리아), 번역자와 영감, 누락된 구절과 교리 변경, 수학적 패턴(칠, 1611), 왕의 말씀의 권위(전도서 8:4), 영적 열매를 참고하여 대상·상황에 맞게 설명합니다.",
+    verses: kjvOnlyVerses,
+  },
+  {
+    id: "matthew-24",
+    category: "종말",
+    title: "마태복음 24장 – 올리벳 강론",
+    promptKo:
+      "예수님이 유대인에게 하신 예언으로, 대부분 7년 환란과 지상 재림(아마겔돈)에 해당함을 바르게 나눕니다. 세 가지 질문(성전 파괴, 주의 오심의 표적, 세상 끝), 거짓 그리스도·환란·끝까지 견디는 자의 구원(육적 생존), 한 사람은 데려가고 한 사람은 남김(심판/남김의 맥락), 하늘의 표적과 인자의 오심. 교회 시대 휴거와 구분하여 설명합니다.",
+    verses: matthew24Verses,
+  },
+  {
+    id: "mark-13",
+    category: "종말",
+    title: "마가복음 13장 – 위험한 세상과 끝까지 견딤",
+    promptKo:
+      "성전 파괴 예언, 거짓 그리스도와 속임, 전쟁·지진·기근(고통의 시작), 핍박과 복음의 전파, 끝까지 견디는 자가 구원받음(진정한 믿음의 증거). 세상이 나아지지 않고 재난이 계속됨을 말씀대로 설명합니다.",
+    verses: mark13Verses,
+  },
+  {
+    id: "seven-mysteries",
+    category: "신비와 교리",
+    title: "성경의 일곱 신비",
+    promptKo:
+      "경건의 신비(하나님이 육신으로 나타나심), 내주의 신비(그리스도가 너희 안에), 그리스도와 교회의 신비(한 몸·신부), 휴거의 신비(다 변화됨), 불법의 신비(적그리스도·막는 자), 바벨론 신비(큰 창녀·일곱 산), 이스라엘 회복의 신비(부분적 흑암·이방인의 충만·온 이스라엘이 구원). 대상에 맞게 한두 신비씩 깊이 있게 나눕니다.",
+    verses: sevenMysteriesVerses,
   },
 ];
 

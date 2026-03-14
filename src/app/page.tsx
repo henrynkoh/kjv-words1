@@ -90,7 +90,7 @@ export default function Home() {
       .map((v) => `${v.reference}\nKJV: ${v.kjv}\nKorean: ${v.korean}`)
       .join("\n\n");
 
-    return [
+    const parts: string[] = [
       `주제: ${currentTopic.title} (${currentTopic.category})`,
       currentTopic.promptKo,
       "",
@@ -101,7 +101,24 @@ export default function Home() {
       "아래 말씀들을 바탕으로, 대상에게 가장 이해하기 쉬운 말로 진리를 설명하고, 필요하다면 기도문도 포함하여 작성하라.",
       "",
       versesSummary,
-    ].join("\n");
+    ];
+
+    if (currentTopic.sayings?.length) {
+      parts.push(
+        "",
+        "--- 한글 요약 문장 (참고) ---",
+        currentTopic.sayings.join("\n"),
+      );
+    }
+    if (currentTopic.discussionQuestions?.length) {
+      parts.push(
+        "",
+        "--- 대화·전도 시 던질 수 있는 질문 (참고) ---",
+        currentTopic.discussionQuestions.join("\n"),
+      );
+    }
+
+    return parts.join("\n");
   }, [currentTopic, audienceLevel, situation, knowledgeLevel]);
 
   // Scroll spy: set active section based on scroll position (use main content as root when available)
@@ -475,7 +492,7 @@ export default function Home() {
                     <p className="mt-1 text-xs text-zinc-500">
                       {currentTopic?.promptKo}
                     </p>
-                    <div className="mt-3 space-y-3 max-h-[320px] overflow-y-auto pr-1">
+                    <div className="mt-3 space-y-3 max-h-[280px] overflow-y-auto pr-1">
                       {currentTopic?.verses.map((verse) => (
                         <div
                           key={verse.id}
@@ -499,6 +516,44 @@ export default function Home() {
                         </div>
                       ))}
                     </div>
+                    {currentTopic?.sayings && currentTopic.sayings.length > 0 && (
+                      <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/60 px-3 py-2">
+                        <div className="text-[10px] font-bold uppercase tracking-wide text-violet-600">
+                          한글 요약 문장 ({currentTopic.sayings.length}개)
+                        </div>
+                        <ul className="mt-1 max-h-[120px] overflow-y-auto space-y-0.5 text-xs text-zinc-800">
+                          {currentTopic.sayings.slice(0, 8).map((s, i) => (
+                            <li key={i} className="list-disc list-inside line-clamp-2">
+                              {s}
+                            </li>
+                          ))}
+                          {currentTopic.sayings.length > 8 && (
+                            <li className="text-zinc-500">
+                              … 외 {currentTopic.sayings.length - 8}개 (프롬프트에 모두 포함)
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                    {currentTopic?.discussionQuestions && currentTopic.discussionQuestions.length > 0 && (
+                      <div className="mt-2 rounded-xl border border-amber-100 bg-amber-50/60 px-3 py-2">
+                        <div className="text-[10px] font-bold uppercase tracking-wide text-amber-700">
+                          대화·전도 질문 ({currentTopic.discussionQuestions.length}개)
+                        </div>
+                        <ul className="mt-1 max-h-[100px] overflow-y-auto space-y-0.5 text-xs text-zinc-800">
+                          {currentTopic.discussionQuestions.slice(0, 5).map((q, i) => (
+                            <li key={i} className="list-disc list-inside line-clamp-1">
+                              {q}
+                            </li>
+                          ))}
+                          {currentTopic.discussionQuestions.length > 5 && (
+                            <li className="text-zinc-500">
+                              … 외 {currentTopic.discussionQuestions.length - 5}개 (프롬프트에 모두 포함)
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-4 shadow-lg">
