@@ -16,6 +16,8 @@ import {
   MessageCircle,
   CalendarDays,
   Zap,
+  Scale,
+  Heart,
 } from "lucide-react";
 
 type AudienceLevel =
@@ -37,6 +39,8 @@ type KnowledgeLevel = "low" | "medium" | "high";
 
 const SECTIONS = [
   { id: "overview", label: "개요", labelEn: "Overview", icon: BookOpen },
+  { id: "doctrinal-statement", label: "Doctrinal Statement", labelEn: "Doctrinal Statement", icon: Scale },
+  { id: "plan-for-heaven", label: "Plan for Heaven", labelEn: "Plan for Heaven", icon: Heart },
   { id: "features", label: "기능", labelEn: "Features", icon: Sparkles },
   { id: "words-of-truth", label: "Words of Truth", labelEn: "24 Q&A", icon: MessageCircle },
   { id: "curriculum", label: "4주 커리큘럼", labelEn: "Curriculum", icon: BookMarked },
@@ -311,6 +315,119 @@ export default function Home() {
             <div className="pointer-events-none absolute bottom-0 right-20 h-40 w-40 rounded-full bg-cyan-300/30 blur-3xl" />
           </section>
 
+          {/* Doctrinal Statement */}
+          <section
+            id="doctrinal-statement"
+            className="scroll-mt-24 rounded-3xl border-2 border-slate-200/80 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-50 p-8 shadow-xl shadow-slate-500/10 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <Scale className="h-6 w-6 text-slate-600" />
+              Doctrinal Statement
+            </h2>
+            <ul className="mt-6 space-y-5 text-sm text-zinc-800">
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe in a triune God composed of three persons; God the Father, God the Son, and God the Holy Spirit. All individual personalities, yet functioning as one.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe our Bible is the inerrant Word of God, verbally inspired by the Holy Spirit, and holy men of God wrote without any other resource <cite className="text-slate-600 not-italic">[II Peter 1:21]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe Jesus Christ, the son of God, was the creator of everything <cite className="text-slate-600 not-italic">[John 1:1, Colossians 1:16, Hebrews 1:2]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe God the Son became the incarnate God in the flesh by way of the virgin birth <cite className="text-slate-600 not-italic">[Galatians 4:4, Matthew 1:23]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe the human race began with Adam, perfect and sinless, but after his act of disobedience, precipitated the fall of the whole human race <cite className="text-slate-600 not-italic">[Romans 5:12, Romans 3:23]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe God has provided the way back to fellowship with Himself through faith and faith alone in Jesus Christ and his death for our sins, his burial of three days and three nights, and his resurrection in power and glory <cite className="text-slate-600 not-italic">[I Corinthians 15:1-4]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe every believer of that gospel is baptized by the Holy Spirit into the body of Christ <cite className="text-slate-600 not-italic">[I Corinthians 12:13, Ephesians 1:23]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe the communion table is the time of reverential contemplating of the finished work of the cross and that there is no set schedule in practice <cite className="text-slate-600 not-italic">[I Corinthians 11:26]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe the true believer will live a life pleasing to God <cite className="text-slate-600 not-italic">[Titus 2:1, 12, & 13, Galatians 5:22 & 23]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe in the pre-tribulation out calling of the body of Christ <cite className="text-slate-600 not-italic">[I Corinthians 15:51-54, I Thessalonians 4:13-17]</cite>, followed by a seven-year tribulation <cite className="text-slate-600 not-italic">[Daniel 9:27]</cite>, and the second coming of Christ to set up the thousand year reign of Christ <cite className="text-slate-600 not-italic">[Zechariah 14:1-9]</cite>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                <span>We believe the lost of all the ages will be resurrected and appear before the great white throne and then sent to their eternal doom <cite className="text-slate-600 not-italic">[John 5:28 & 29, Revelation 20:11-15]</cite>.</span>
+              </li>
+            </ul>
+          </section>
+
+          {/* Plan for Heaven */}
+          <section
+            id="plan-for-heaven"
+            className="scroll-mt-24 rounded-3xl border-2 border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-yellow-50/50 to-orange-50/80 p-8 shadow-xl shadow-amber-500/10 md:p-10"
+          >
+            <h2 className="text-xl font-bold tracking-tight text-zinc-900 flex items-center gap-2">
+              <Heart className="h-6 w-6 text-amber-600" />
+              Plan for Heaven
+            </h2>
+            <p className="mt-2 text-sm text-zinc-600">
+              KJV scripture on sin, grace, the gospel, and salvation by faith.
+            </p>
+            <div className="mt-6 space-y-8">
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 3:23-27</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">For all have sinned, and come short of the glory of God; Being justified freely by his grace through the redemption that is in Christ Jesus: Whom God hath set forth to be a propitiation through faith in his blood, to declare his righteousness for the remission of sins that are past, through the forbearance of God; To declare, I say, at this time his righteousness: that he might be just, and the justifier of him which believeth in Jesus. Where is boasting then? It is excluded. By what law? of works? Nay: but by the law of faith.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 6:23</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 1:16-19</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth; to the Jew first, and also to the Greek. For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith. For the wrath of God is revealed from heaven against all ungodliness and unrighteousness of men, who hold the truth in unrighteousness; Because that which may be known of God is manifest in them; for God hath shewed it unto them.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">I Corinthians 15:1-6</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">Moreover, brethren, I declare unto you the gospel which I preached unto you, which also ye have received, and wherein ye stand; By which also ye are saved, if ye keep in memory what I preached unto you, unless ye have believed in vain. For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day according to the scriptures: And that he was seen of Cephas, then of the twelve: After that, he was seen of above five hundred brethren at once; of whom the greater part remain unto this present, but some are fallen asleep.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 5:8-11</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us. Much more then, being now justified by his blood, we shall be saved from wrath through him. For if, when we were enemies, we were reconciled to God by the death of his Son, much more, being reconciled, we shall be saved by his life. And not only so, but we also joy in God through our Lord Jesus Christ, by whom we have now received the atonement.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 4:5</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">But to him that worketh not, but believeth on him that justifieth the ungodly, his faith is counted for righteousness.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Ephesians 1:13-14</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">In whom ye also trusted, after that ye heard the word of truth, the gospel of your salvation: in whom also after that ye believed, ye were sealed with that holy Spirit of promise, Which is the earnest of our inheritance until the redemption of the purchased possession, unto the praise of his glory.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">I Thessalonians 4:13-18</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">But I would not have you to be ignorant, brethren, concerning them which are asleep, that ye sorrow not, even as others which have no hope. For if we believe that Jesus died and rose again, even so them also which sleep in Jesus will God bring with him. For this we say unto you by the word of the Lord, that we which are alive and remain unto the coming of the Lord shall not prevent them which are asleep. For the Lord himself shall descend from heaven with a shout, with the voice of the archangel, and with the trump of God: and the dead in Christ shall rise first: Then we which are alive and remain shall be caught up together with them in the clouds, to meet the Lord in the air: and so shall we ever be with the Lord. Wherefore comfort one another with these words.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Romans 10:8-13</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">But what saith it? The word is nigh thee, even in thy mouth, and in thy heart: that is, the word of faith, which we preach; That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved. For with the heart man believeth unto righteousness; and with the mouth confession is made unto salvation. For the scripture saith, Whosoever believeth on him shall not be ashamed. For there is no difference between the Jew and the Greek: for the same Lord over all is rich unto all that call upon him. For whosoever shall call upon the name of the Lord shall be saved.</p>
+              </blockquote>
+              <blockquote className="rounded-2xl border border-amber-200/70 bg-white/90 p-5 shadow-sm">
+                <cite className="mb-2 block text-xs font-bold uppercase tracking-wider text-amber-800 not-italic">Revelation 22:21</cite>
+                <p className="text-sm leading-relaxed text-zinc-800">The grace of our Lord Jesus Christ be with you all. Amen.</p>
+              </blockquote>
+            </div>
+          </section>
+
           {/* Features */}
           <section
             id="features"
@@ -443,7 +560,7 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {[
-                "주제별 말씀 (25+ 주제)",
+                "주제별 말씀 (35+ 주제)",
                 "KJV + 흠정역",
                 "대상 선택 (불신자/새신자/성도)",
                 "상황 선택 (전도·의심·고난·제자훈련·일반)",

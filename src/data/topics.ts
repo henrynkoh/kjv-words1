@@ -24,6 +24,16 @@ import { kjvOnlyVerses } from "./verses-kjv-only";
 import { matthew24Verses } from "./verses-matthew-24";
 import { mark13Verses } from "./verses-mark-13";
 import { sevenMysteriesVerses } from "./verses-seven-mysteries";
+import { freedomServanthoodVerses } from "./verses-freedom-servanthood";
+import { holySpiritServiceVerses } from "./verses-holy-spirit-service";
+import { worshipSpiritTruthVerses } from "./verses-worship-spirit-truth";
+import { baptismMeaningVerses } from "./verses-baptism-meaning";
+import { bloodHusbandVerses } from "./verses-blood-husband";
+import { firstfruitsChristVerses } from "./verses-firstfruits-christ";
+import { spiritSoulBodyVerses } from "./verses-spirit-soul-body";
+import { resurrectionMeaningVerses } from "./verses-resurrection-meaning";
+import { fellowshipVerses } from "./verses-fellowship";
+import { hopeVerses } from "./verses-hope";
 import type { Topic, Verse } from "./types";
 
 export type { Topic, Verse } from "./types";
@@ -433,6 +443,76 @@ export const topics: Topic[] = [
     promptKo:
       "경건의 신비(하나님이 육신으로 나타나심), 내주의 신비(그리스도가 너희 안에), 그리스도와 교회의 신비(한 몸·신부), 휴거의 신비(다 변화됨), 불법의 신비(적그리스도·막는 자), 바벨론 신비(큰 창녀·일곱 산), 이스라엘 회복의 신비(부분적 흑암·이방인의 충만·온 이스라엘이 구원). 대상에 맞게 한두 신비씩 깊이 있게 나눕니다.",
     verses: sevenMysteriesVerses,
+  },
+  {
+    id: "freedom-servanthood",
+    category: "신앙생활",
+    title: "자유와 종의 신분",
+    promptKo: "그리스도께서 주신 자유(율법의 정죄·지옥의 공포로부터의 해방)와, 이제 스스로 그리스도의 종·군사가 되는 신분을 나눕니다. 자유인이 된 우리가 사랑으로 주님을 섬기고, 개미처럼 부지런히 교제를 지키며 규칙적인 삶으로 육신을 억제하는 태도를 돕습니다.",
+    verses: freedomServanthoodVerses,
+  },
+  {
+    id: "holy-spirit-service",
+    category: "성령",
+    title: "성령의 서비스",
+    promptKo: "성령은 우리의 무의식(영)을 붙들어 하나님스러운 판단과 행동을 하게 하며, 그리스도의 몸(교회)의 일원으로 살게 하는 실질적인 힘입니다. 성령의 증언, 중보 기도, 말씀을 기억나게 하심, 교제를 통한 충전을 나눕니다.",
+    verses: holySpiritServiceVerses,
+  },
+  {
+    id: "worship-spirit-truth",
+    category: "예배",
+    title: "영과 진리로 드리는 예배",
+    promptKo: "예배의 본질은 영과 진리로 드리는 것이며, 진리는 예수 그리스도의 대속을 깨닫고 믿는 것, 영은 그리스도의 몸 된 교회의 지체로서 자신의 역할을 다하는 삶입니다. 생명을 바치는 예배, 몸을 드리는 합당한 예배를 나눕니다.",
+    verses: worshipSpiritTruthVerses,
+  },
+  {
+    id: "baptism-meaning",
+    category: "예배",
+    title: "침례의 의미",
+    promptKo: "침례의 본질은 물 의식이 아니라 말씀과 성령을 통해 양심·혼·몸의 죄성이 씻기는 사건입니다. 물 침례(회개), 예수 그리스도의 이름으로 침례(구원), 성령 침례(거듭남), 십자가 침례(부활), 그리스도 안으로 침례(한 몸) 다섯 가지를 나눕니다.",
+    verses: baptismMeaningVerses,
+  },
+  {
+    id: "blood-husband",
+    category: "예배",
+    title: "피의 남편: 할례의 실체",
+    promptKo: "할례는 저주받은 옛 몸과 결별하고 그리스도와 연합하여 새 몸을 입는 언약입니다. 출애굽기 4장 모세와 십보라의 사건은 예수 그리스도가 우리의 피의 남편이 되셔서 죽음에서 건져내시는 모형입니다. 그리스도의 할례와 마음의 할례를 나눕니다.",
+    verses: bloodHusbandVerses,
+  },
+  {
+    id: "firstfruits-christ",
+    category: "교리",
+    title: "첫열매들 그리스도",
+    promptKo: "구원은 의인 되는 것이 아니라 의로우신 머리(예수)와 저주받은 몸(우리)이 결합하여 하나의 의로운 새 사람으로 인정받는 것입니다. 부활의 첫열매이신 그리스도와 그분과 한 몸인 교회가 이미 하늘에 함께 앉아 있는 영원한 보장을 나눕니다.",
+    verses: firstfruitsChristVerses,
+  },
+  {
+    id: "spirit-soul-body",
+    category: "교리",
+    title: "영, 혼, 몸 그리고 피",
+    promptKo: "인간은 영(무의식), 혼(의식), 몸(물질·욕구)으로 이루어져 있습니다. 피는 육신의 생명이자 대속 맥락에서 사망의 고통을 의미합니다. 예수님과 한 육체가 되는 신비, 그리스도의 할례로 저주받은 몸이 처리됨을 나눕니다.",
+    verses: spiritSoulBodyVerses,
+  },
+  {
+    id: "resurrection-meaning",
+    category: "교리",
+    title: "부활의 참된 의미",
+    promptKo: "부활은 죽었다 살아나는 것이 아니라 죄짓고 썩는 몸이 죄짓지 않고 썩지 않는 완벽한 몸으로 바뀌는 것입니다. 아담 이후 몸에 임한 저주와 구원의 완성으로서 몸의 회복, 예수님의 대속과 우리의 소망을 나눕니다.",
+    verses: resurrectionMeaningVerses,
+  },
+  {
+    id: "fellowship",
+    category: "실천",
+    title: "교제의 본질과 방법",
+    promptKo: "교제는 예수님의 새 계명인 서로 사랑하라를 실천하는 예배의 연장선입니다. 성경 구절 중심으로 나누고, 봉사하는 마음으로 참여하며, 듣기는 빨리 말하기는 더디 하고, 얼굴을 마주 대할 때 기쁨이 충만함을 나눕니다. 뒷담화 금지와 지체 단절이 필요한 경우도 다룹니다.",
+    verses: fellowshipVerses,
+  },
+  {
+    id: "hope",
+    category: "실천",
+    title: "소망 (Hope)",
+    promptKo: "성경적 소망은 막연한 바람이 아니라 창조주가 보증하신 살아 있는 약속입니다. 산 소망(부활로 말미암은 확실성), 보이지 않는 영원한 것(몸의 구속·새 하늘 새 땅), 성령의 인치심(보증), 혼의 닻으로서의 소망을 나눕니다.",
+    verses: hopeVerses,
   },
 ];
 

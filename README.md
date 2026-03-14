@@ -16,22 +16,28 @@
 
 ---
 
-## 📑 Navigate · 빠른 이동 (click any link to jump)
+## 📌 Navigation · 좌측 바로가기 (scroll & click to jump)
 
 <table>
 <tr>
-<td width="280" valign="top">
+<td width="320" valign="top">
 
-**⬇️ Jump to section**
+**📂 SIDEBAR — scroll up/down for sub-sections**
 
 | | Section |
 |---|--------|
 | 🎯 | [Overview](#-overview--개요) |
 | ✨ | [Features](#-features--기능) |
-| 📘 | [4-Week Curriculum](#-4-week-curriculum--4주-커리큘럼) |
-| 💬 | [Words of Truth](#-words-of-truth--24-qa) |
+| 💬 | [Words of Truth (24 Q&A)](#-words-of-truth--24-qa) |
 | 📅 | [Study Timelines](#-study-timelines) |
+| 📘 | [4-Week Curriculum](#-4-week-curriculum--4주-커리큘럼) |
 | 📂 | [Topics](#-topics--주제) |
+| 🟢 | [생명·구원·진리](#topics-life) |
+| 🟡 | [믿음·징계·박해](#topics-faith) |
+| 🔵 | [결단·교회·선택](#topics-church) |
+| 🟣 | [진리·예정·제사장](#topics-truth-priest) |
+| 🟠 | [예배·실천·성경](#topics-worship) |
+| 🔴 | [예수님 말씀·교리·종말](#topics-jesus-end) |
 | ⚙️ | [Functions](#-functions--주요-기능) |
 | 🚀 | [How to Use](#-how-to-use--사용-방법) |
 | 🏁 | [Getting Started](#-getting-started--시작하기) |
@@ -43,13 +49,16 @@
 </td>
 <td valign="top">
 
-**One place for KJV + 흠정역**
+**✨ At a glance**
 
-- 29+ topic-based verses · **24 Words of Truth Q&A** · AI prompts by audience & situation  
-- 4-week Law vs Grace curriculum · 40 verses · quizzes  
-- Study Timelines (Acts, Tribulation, OT, Church Age)  
-- Copy once → paste into ChatGPT or Claude  
-- No API key · runs in the browser  
+| | |
+|---|-----|
+| 📜 | **35+** topic-based verses (KJV + 흠정역) |
+| 💬 | **24** Words of Truth Q&A + AI prompts |
+| 📘 | **4-week** Law vs Grace curriculum (40 verses, quizzes) |
+| 📅 | **4** Study Timelines (Acts, Tribulation, OT, Church Age) |
+| 🤖 | Copy once → paste into **ChatGPT** or **Claude** |
+| 🔐 | **No API key** · runs in the browser |
 
 </td>
 </tr>
@@ -70,13 +79,13 @@ KJV(킹제임스 성경)와 **흠정역** 구절을 **주제별**로 정리하�
 <td align="center" width="25%">🔐</td>
 </tr>
 <tr>
-<td align="center"><b>29+ 주제</b></td>
+<td align="center"><b>35+ 주제</b></td>
 <td align="center"><b>KJV + 흠정역</b></td>
 <td align="center"><b>AI 프롬프트</b></td>
 <td align="center"><b>No API</b></td>
 </tr>
 <tr>
-<td align="center">생명·선택·진리·교회·선악과·성찬식·기도·주의 날·일곱 신비 등</td>
+<td align="center">생명·선택·진리·교회·선악과·성찬식·기도·영과 진리 예배·침례·교제·소망·일곱 신비 등</td>
 <td align="center">영어·한글 동시 표기</td>
 <td align="center">한 번 클릭 복사 → ChatGPT·Claude</td>
 <td align="center">브라우저에서만 동작</td>
@@ -89,7 +98,7 @@ KJV(킹제임스 성경)와 **흠정역** 구절을 **주제별**로 정리하�
 
 | Feature | 설명 |
 |--------|------|
-| 📚 **Topic-based study** | 29개 이상 주제 (생명과 선택, 좁은 문, 거짓 사역자 분별, 영생과 믿음, 박해와 성도, 동과 서, 교회는 건물이 아님, 선택의 기준, 성경 해석, 비극, 진리의 기둥, 멜기세덱, 선악과, 하나님의 아들들, 성찬식, 기도, 잘 사는 방법, 구약·신약 개관, 주의 날, 왜 소수만 천국, 선물로 받는 믿음, 하나님의 약속, 예수님 말씀·한글 요약·대화 질문, King James Only, 마태 24장, 마가 13장, 일곱 신비) |
+| 📚 **Topic-based study** | 35개 이상 주제 (생명과 선택, 좁은 문, 거짓 사역자 분별, 영생과 믿음, 박해와 성도, 동과 서, 교회는 건물이 아님, 선택의 기준, 성경 해석, 비극, 진리의 기둥, 멜기세덱, 선악과, 하나님의 아들들, 성찬식, 기도, 잘 사는 방법, 자유와 종의 신분, 성령의 서비스, 영과 진리 예배, 침례의 의미, 피의 남편·할례, 첫열매들 그리스도, 영·혼·몸·피, 부활의 의미, 교제, 소망, 구약·신약 개관, 주의 날, 왜 소수만 천국, 선물로 받는 믿음, 하나님의 약속, 예수님 말씀·한글 요약·대화 질문, King James Only, 마태 24장, 마가 13장, 일곱 신비) |
 | 💬 **Words of Truth** | 24개 Q&A (성경 영감, 하나님의 속성, 창조 목적, 불신자와 원수, 믿음, 주 그리스도, 선악과, 그리스도의 대속, 구원의 유일한 길, 구약 시대 구원, 사탄의 속성, 세 가지 시험, 두 종류의 죽음, 사후, 심판·상급, 지옥의 한 이유, 영원한 천국과 땅, 기도 방법, 구원 확신, 성경 이해의 열쇠 등) — 대상·상황·지식 수준에 맞는 AI 프롬프트 생성 |
 | 🌐 **KJV + 흠정역** | 각 구절을 영어 KJV와 한글 흠정역으로 동시 표기 |
 | 👥 **Audience / Situation / Knowledge** | 불신자·새신자·성도·교사·신학생·목회자 \| 전도·의심·고난·제자훈련·일반 \| 성경 지식 낮음·중간·높음 |
@@ -151,6 +160,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 
 ## 📂 Topics · 주제
 
+<a id="topics-life"></a>
+### 🟢 생명·구원·진리
+
 <details>
 <summary><b>🟢 생명·구원·진리</b> (click to expand)</summary>
 
@@ -163,6 +175,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 | 선택의 기준 | 어떤 교회를 선택할지, 진리의 문을 찾는 말씀 |
 
 </details>
+
+<a id="topics-faith"></a>
+### 🟡 믿음·징계·박해
 
 <details>
 <summary><b>🟡 믿음·징계·박해</b> (click to expand)</summary>
@@ -177,6 +192,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 
 </details>
 
+<a id="topics-church"></a>
+### 🔵 결단·교회·선택
+
 <details>
 <summary><b>🔵 결단·교회·선택</b> (click to expand)</summary>
 
@@ -189,6 +207,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 
 </details>
 
+<a id="topics-truth-priest"></a>
+### 🟣 진리·예정·제사장
+
 <details>
 <summary><b>🟣 진리·예정·제사장</b> (click to expand)</summary>
 
@@ -200,6 +221,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 | 창세기 6장 하나님의 아들들의 정체 | 한 피의 원칙, 아담은 하나님의 아들 |
 
 </details>
+
+<a id="topics-worship"></a>
+### 🟠 예배·실천·성경
 
 <details>
 <summary><b>🟠 예배·실천·성경</b> (click to expand)</summary>
@@ -214,6 +238,9 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 | 왜 아주 일부만 천국에 갈까? | 희소성의 법칙, 시련과 보배 |
 
 </details>
+
+<a id="topics-jesus-end"></a>
+### 🔴 예수님 말씀·교리·종말
 
 <details>
 <summary><b>🔴 예수님 말씀·교리·종말</b> (click to expand)</summary>
@@ -234,7 +261,7 @@ Acts 연대기, 환란(Tribulation) 타임라인, 구약 예언자들이 본 타
 
 | # | 기능 | 설명 |
 |---|------|------|
-| 1 | 주제별 말씀 | 29+ 주제로 KJV·흠정역 구절 분류 |
+| 1 | 주제별 말씀 | 35+ 주제로 KJV·흠정역 구절 분류 |
 | 2 | 대상 선택 | 불신자 / 새신자 / 성숙한 성도 / 교회학교교사 / 신학생 / 신학자 / 목회자 / 기타 종교 지도자 |
 | 3 | 상황 선택 | 전도 / 의심 / 고난 / 제자훈련 / 일반 |
 | 4 | 성경 지식 수준 | 거의 모름 / 어느 정도 / 깊이 앎 |
@@ -332,17 +359,21 @@ npm run start
 
 ---
 
-## 🔗 GitHub
+<table>
+<tr>
+<td valign="top"></td>
+<td align="right" valign="bottom" width="320">
 
-<p align="right">
-  <strong>→ Repository · easy navigation</strong><br><br>
-  <a href="https://github.com/henrynkoh/kjv-words-1">
-    <img src="https://img.shields.io/badge/View_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View on GitHub" />
-  </a>
-</p>
+## 🔗 GitHub · easy navigation
 
-<div align="right">
+**Click to open the repository**
+
+[![View on GitHub](https://img.shields.io/badge/View_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/henrynkoh/kjv-words-1)
+
+**[→ henrynkoh/kjv-words-1](https://github.com/henrynkoh/kjv-words-1)**
 
 [⬆ Back to top](#-kjv-words-of-truth)
 
-</div>
+</td>
+</tr>
+</table>
