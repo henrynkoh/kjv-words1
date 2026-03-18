@@ -34,6 +34,7 @@ import { spiritSoulBodyVerses } from "./verses-spirit-soul-body";
 import { resurrectionMeaningVerses } from "./verses-resurrection-meaning";
 import { fellowshipVerses } from "./verses-fellowship";
 import { hopeVerses } from "./verses-hope";
+import { preservedBlamelessVerses } from "./verses-preserved-blameless";
 import type { Topic, Verse } from "./types";
 
 export type { Topic, Verse } from "./types";
@@ -492,6 +493,14 @@ export const topics: Topic[] = [
     title: "영, 혼, 몸 그리고 피",
     promptKo: "인간은 영(무의식), 혼(의식), 몸(물질·욕구)으로 이루어져 있습니다. 피는 육신의 생명이자 대속 맥락에서 사망의 고통을 의미합니다. 예수님과 한 육체가 되는 신비, 그리스도의 할례로 저주받은 몸이 처리됨을 나눕니다.",
     verses: spiritSoulBodyVerses,
+  },
+  {
+    id: "preserved-blameless-mystery",
+    category: "교리",
+    title: "흠 없이 보존되는 영·혼·몸과 신비",
+    promptKo:
+      "데살로니가전서 5장과 관련 구절들을 통해 우리 영·혼·몸이 주 예수 그리스도의 오실 때까지 흠 없이 보존되도록 하시는 하나님의 신실하심을 나눕니다. 구약과 신약에 걸쳐 하나님의 혼과 마음, 옛적부터 계신 이, 바울에게 계시된 신비, 약함 가운데 온전해지는 은혜, 바울의 고난과 만족, 지역 교회의 질서와 권면을 함께 살핍니다.",
+    verses: preservedBlamelessVerses,
   },
   {
     id: "resurrection-meaning",
